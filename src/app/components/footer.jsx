@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { footerCompany, footerSocial } from "../data/data";
+import { TRIPADVISOR_REVIEW_URL } from "@/lib/config";
 import {FiMapPin, FiMail, FiPhone} from 'react-icons/fi';
 import { FaBuilding } from "react-icons/fa";
 import { MdChevronRight } from "react-icons/md";
@@ -23,12 +24,14 @@ export default function Footer(){
                         <div className="py-[60px] px-0">
                             <div className="grid md:grid-cols-12 grid-cols-1 gap-6">
                                 <div className="lg:col-span-3 md:col-span-12">
-                                    <Link href="#" className="text-[22px] focus:outline-none">
-                                        <Image src='/images/logo-rubt-light.png' width={133} height={28} alt=""/>
+                                    <Link href="/" className="text-[22px] focus:outline-none">
+                                        <Image src='/images/logo-rubt-light.png' width={133} height={28} alt="Rukmana Bali Tour"/>
                                     </Link>
-                                    <p className="mt-6 text-gray-300">Planning for a trip? We will organize your trip with the best places and within best budget!</p>
+                                    <p className="mt-6 text-gray-300">Private Bali day tours, Nusa Penida island trips, and outdoor adventures curated by an experienced local Bali team.</p>
                                     <div className="mt-4 flex items-start">
-                                        <Image src="/images/tripadvisor/1.png" width={120} height={60} alt="TripAdvisor Travelers Choice Award" className="opacity-90 invert"/>
+                                        <a href={TRIPADVISOR_REVIEW_URL} target="_blank" rel="noopener noreferrer" aria-label="Rukmana Bali Tour on TripAdvisor">
+                                            <Image src="/images/tripadvisor/1.png" width={120} height={60} alt="TripAdvisor Travelers Choice Award" className="opacity-90 invert hover:opacity-100 transition"/>
+                                        </a>
                                     </div>
                                 </div>
 
@@ -96,7 +99,7 @@ export default function Footer(){
                                         {footerSocial.map((item,index)=>{
                                             let Icon = item.icon
                                             return(
-                                                <li className="inline" key={index}><Link href={item.link} target="_blank" className="size-8 inline-flex items-center justify-center tracking-wide align-middle text-base border border-gray-800 dark:border-slate-800 rounded-md hover:bg-[#DEA243] hover:text-white text-slate-300"><Icon className="size-4 align-middle" title="Buy Now"></Icon></Link></li>
+                                                <li className="inline" key={index}><Link href={item.link} target="_blank" className="size-8 inline-flex items-center justify-center tracking-wide align-middle text-base border border-gray-800 dark:border-slate-800 rounded-md hover:bg-[#DEA243] hover:text-white text-slate-300"><Icon className="size-4 align-middle" title="Follow Rukmana Bali Tour"></Icon></Link></li>
                                             )
                                         })}
                                         </ul>

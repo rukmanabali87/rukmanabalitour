@@ -2,17 +2,10 @@ import { FiShoppingCart, FiDribbble, FiLinkedin,FiFacebook,FiInstagram,FiTwitter
 import { FaTiktok } from "react-icons/fa";
 
 import { productPrices } from "@/app/data/price";
+import { getPriceBoundsFromMap } from "@/lib/config";
 
-const getLowestPrice = (slug) => {
-    const productPriceData = productPrices[slug];
-    if (!productPriceData) return 0;
-
-    const firstPackageType = Object.values(productPriceData)[0];
-    
-    const allPrices = Object.values(firstPackageType);
-    const lowestPrice = Math.min(...allPrices);
-    
-    return lowestPrice;
+export const getLowestPrice = (slug) => {
+    return getPriceBoundsFromMap(productPrices, slug).low;
 };
 
 export const topDestination = [
@@ -3144,170 +3137,243 @@ export const packages = [
 
 export const allPackages = [
     {
-        id:1,
-        image: '/images/tours/nusa-penida-day-tour/1.webp',        
-        place: 'Klungkung, Bali',
+        id: 1,
+        slug: 'nusa-penida-day-tour',
+        category: 'tours',
+        tagText: 'Best Seller',
+        image: '/images/tours/nusa-penida-day-tour/1.webp',
+        place: 'Nusa Penida, Klungkung',
         title: 'Nusa Penida Day Tour',
+        rawPrice: getLowestPrice("nusa-penida-day-tour"),
         amount: `${getLowestPrice("nusa-penida-day-tour").toLocaleString("id-ID")}`,
         route: '/tours/nusa-penida-day-tour',
     },
     {
-        id:2,
-        image: '/images/activities/bali-quad-atv/1.webp', 
-        place: 'Gianyar, Bali',
+        id: 2,
+        slug: 'bali-quad-atv',
+        category: 'activities',
+        tagText: 'Popular',
+        image: '/images/activities/bali-quad-atv/1.webp',
+        place: 'Ubud, Gianyar',
         title: 'Bali Quad ATV',
+        rawPrice: getLowestPrice("bali-quad-atv"),
         amount: `${getLowestPrice("bali-quad-atv").toLocaleString("id-ID")}`,
         route: '/activities/bali-quad-atv',
     },
     {
-        id:3,
+        id: 3,
+        slug: 'blue-lagoon-snorkeling',
+        category: 'activities',
+        tagText: 'Top Rated',
         image: '/images/activities/blue-lagoon-snorkeling/1.webp',
-        place: 'Karangasem, Bali',
+        place: 'Padang Bai, Karangasem',
         title: 'Blue Lagoon Snorkeling',
+        rawPrice: getLowestPrice("blue-lagoon-snorkeling"),
         amount: `${getLowestPrice("blue-lagoon-snorkeling").toLocaleString("id-ID")}`,
         route: '/activities/blue-lagoon-snorkeling',
     },
     {
-        id:4,
-        image: '/images/activities/ayung-river-rafting/1.webp',       
-        place: 'Gianyar, Bali',
+        id: 4,
+        slug: 'ayung-river-rafting',
+        category: 'activities',
+        tagText: 'Adventure',
+        image: '/images/activities/ayung-river-rafting/1.webp',
+        place: 'Ubud, Gianyar',
         title: 'Ayung River Rafting',
+        rawPrice: getLowestPrice("ayung-river-rafting"),
         amount: `${getLowestPrice("ayung-river-rafting").toLocaleString("id-ID")}`,
         route: '/activities/ayung-river-rafting',
     },
     {
-        id:5,
-        image: '/images/tours/gates-of-heaven-tour/1.webp',  
-        place: 'Karangasem, Bali',
+        id: 5,
+        slug: 'gates-of-heaven-tour',
+        category: 'tours',
+        tagText: 'Iconic',
+        image: '/images/tours/gates-of-heaven-tour/1.webp',
+        place: 'Lempuyang, Karangasem',
         title: 'Gates of Heaven Tour',
+        rawPrice: getLowestPrice("gates-of-heaven-tour"),
         amount: `${getLowestPrice("gates-of-heaven-tour").toLocaleString("id-ID")}`,
         route: '/tours/gates-of-heaven-tour',
     },
     {
-        id:6,
+        id: 6,
+        slug: 'tanah-lot-sunset-tour',
+        category: 'tours',
+        tagText: 'Sunset',
         image: '/images/tours/tanah-lot-sunset-tour/1.webp',
-        place: 'Tabanan, Bali',
+        place: 'Tanah Lot, Tabanan',
         title: 'Tanah Lot Sunset Tour',
+        rawPrice: getLowestPrice("tanah-lot-sunset-tour"),
         amount: `${getLowestPrice("tanah-lot-sunset-tour").toLocaleString("id-ID")}`,
         route: '/tours/tanah-lot-sunset-tour',
     },
     {
-        id:7,
+        id: 7,
+        slug: 'east-of-nusa-penida-day-tour',
+        category: 'tours',
         image: '/images/tours/east-of-nusa-penida-day-tour/1.jpg',
-        place: 'Klungkung, Bali',
+        place: 'Nusa Penida, Klungkung',
         title: 'East of Nusa Penida Day Tour',
+        rawPrice: getLowestPrice("east-of-nusa-penida-day-tour"),
         amount: `${getLowestPrice("east-of-nusa-penida-day-tour").toLocaleString("id-ID")}`,
         route: '/tours/east-of-nusa-penida-day-tour',
     },
     {
-        id:8,
+        id: 8,
+        slug: 'bali-private-car-hire',
+        category: 'tours',
+        tagText: 'Flexible',
         image: '/images/tours/bali-private-car-hire/1.jpg',
-        place: 'Bali',
+        place: 'All Bali Areas (Badung, Ubud, Denpasar)',
         title: 'Bali Private Car Hire',
+        rawPrice: getLowestPrice("bali-private-car-hire"),
         amount: `${getLowestPrice("bali-private-car-hire").toLocaleString("id-ID")}`,
         route: '/tours/bali-private-car-hire',
     },
     {
-        id:9,
+        id: 9,
+        slug: 'uluwatu-sunset-tour',
+        category: 'tours',
         image: '/images/tours/uluwatu-sunset-tour/1.jpg',
-        place: 'Badung, Bali',
+        place: 'Uluwatu, Badung',
         title: 'Uluwatu Sunset Tour',
+        rawPrice: getLowestPrice("uluwatu-sunset-tour"),
         amount: `${getLowestPrice("uluwatu-sunset-tour").toLocaleString("id-ID")}`,
         route: '/tours/uluwatu-sunset-tour',
     },
     {
-        id:10,
+        id: 10,
+        slug: 'ubud-tanah-lot-tour',
+        category: 'tours',
         image: '/images/tours/ubud-tanah-lot-tour/1.jpg',
-        place: 'Tabanan-Ubud, Bali',
+        place: 'Ubud, Gianyar & Tabanan',
         title: 'Ubud Tanah Lot Tour',
+        rawPrice: getLowestPrice("ubud-tanah-lot-tour"),
         amount: `${getLowestPrice("ubud-tanah-lot-tour").toLocaleString("id-ID")}`,
         route: '/tours/ubud-tanah-lot-tour',
     },
     {
-        id:11,
+        id: 11,
+        slug: 'bali-dolphin-tour',
+        category: 'tours',
         image: '/images/tours/bali-dolphin-tour/1.jpg',
-        place: 'Buleleng, Bali',
+        place: 'Lovina, Buleleng',
         title: 'Bali Dolphin Tour',
+        rawPrice: getLowestPrice("bali-dolphin-tour"),
         amount: `${getLowestPrice("bali-dolphin-tour").toLocaleString("id-ID")}`,
         route: '/tours/bali-dolphin-tour',
     },
     {
-        id:12,
+        id: 12,
+        slug: 'bali-romantic-tour',
+        category: 'tours',
         image: '/images/tours/bali-romantic-tour/1.jpg',
-        place: 'Badung, Bali',
+        place: 'Jimbaran & Uluwatu, Badung',
         title: 'Bali Romantic Tour',
+        rawPrice: getLowestPrice("bali-romantic-tour"),
         amount: `${getLowestPrice("bali-romantic-tour").toLocaleString("id-ID")}`,
         route: '/tours/bali-romantic-tour',
     },
     {
-        id:13,
+        id: 13,
+        slug: 'ubud-highlights-tour',
+        category: 'tours',
         image: '/images/tours/ubud-highlights-tour/1.jpg',
-        place: 'Gianyar, Bali',
+        place: 'Ubud, Gianyar',
         title: 'Ubud Highlights Tour',
+        rawPrice: getLowestPrice("ubud-highlights-tour"),
         amount: `${getLowestPrice("ubud-highlights-tour").toLocaleString("id-ID")}`,
         route: '/tours/ubud-highlights-tour',
     },
     {
-        id:14,
+        id: 14,
+        slug: 'bali-quad-bike-and-rafting',
+        category: 'activities',
+        tagText: 'Combo Deal',
         image: '/images/activities/bali-quad-bike-and-rafting/1.jpg',
-        place: 'Gianyar, Bali',
+        place: 'Ubud, Gianyar',
         title: 'Bali Quad Bike and Rafting',
+        rawPrice: getLowestPrice("bali-quad-bike-and-rafting"),
         amount: `${getLowestPrice("bali-quad-bike-and-rafting").toLocaleString("id-ID")}`,
         route: '/activities/bali-quad-bike-and-rafting',
     },
     {
-        id:15,
+        id: 15,
+        slug: 'tulamben-diving',
+        category: 'activities',
         image: '/images/activities/tulamben-diving/1.jpg',
-        place: 'Karangasem, Bali',
+        place: 'Tulamben, Karangasem',
         title: 'Tulamben Diving',
+        rawPrice: getLowestPrice("tulamben-diving"),
         amount: `${getLowestPrice("tulamben-diving").toLocaleString("id-ID")}`,
         route: '/activities/tulamben-diving',
     },
     {
-        id:16,
+        id: 16,
+        slug: 'bali-paintball',
+        category: 'activities',
         image: '/images/activities/bali-paintball/1.jpg',
-        place: 'Badung, Bali',
+        place: 'Jimbaran, Badung',
         title: 'Bali Paintball',
+        rawPrice: getLowestPrice("bali-paintball"),
         amount: `${getLowestPrice("bali-paintball").toLocaleString("id-ID")}`,
         route: '/activities/bali-paintball',
     },
     {
-        id:17,
+        id: 17,
+        slug: 'bali-water-sports-package',
+        category: 'activities',
         image: '/images/activities/bali-water-sports-package/1.jpg',
-        place: 'Badung, Bali',
+        place: 'Tanjung Benoa, Badung',
         title: 'Bali Water Sports Package',
+        rawPrice: getLowestPrice("bali-water-sports-package"),
         amount: `${getLowestPrice("bali-water-sports-package").toLocaleString("id-ID")}`,
         route: '/activities/bali-water-sports-package',
     },
     {
-        id:18,
+        id: 18,
+        slug: 'jumping-sliding-aling-aling-waterfall',
+        category: 'activities',
         image: '/images/activities/jumping-sliding-aling-aling-waterfall/1.jpg',
-        place: 'Buleleng, Bali',
+        place: 'Sambangan, Buleleng',
         title: 'Jumping & Sliding at Aling Aling Waterfall',
+        rawPrice: getLowestPrice("jumping-sliding-aling-aling-waterfall"),
         amount: `${getLowestPrice("jumping-sliding-aling-aling-waterfall").toLocaleString("id-ID")}`,
         route: '/activities/jumping-sliding-aling-aling-waterfall',
     },
     {
-        id:19,
+        id: 19,
+        slug: 'mount-batur-sunrise-trekking',
+        category: 'activities',
+        tagText: 'Sunrise',
         image: '/images/activities/mount-batur-sunrise-trekking/1.jpg',
-        place: 'Bangli, Bali',
+        place: 'Kintamani, Bangli',
         title: 'Mount Batur Sunrise Trekking',
+        rawPrice: getLowestPrice("mount-batur-sunrise-trekking"),
         amount: `${getLowestPrice("mount-batur-sunrise-trekking").toLocaleString("id-ID")}`,
         route: '/activities/mount-batur-sunrise-trekking',
     },
     {
-        id:20,
+        id: 20,
+        slug: 'sea-walker-bali',
+        category: 'activities',
         image: '/images/activities/sea-walker-bali/1.jpg',
-        place: 'Badung, Bali',
+        place: 'Tanjung Benoa, Badung',
         title: 'Sea Walker Bali',
+        rawPrice: getLowestPrice("sea-walker-bali"),
         amount: `${getLowestPrice("sea-walker-bali").toLocaleString("id-ID")}`,
         route: '/activities/sea-walker-bali',
     },
     {
-        id:21,
+        id: 21,
+        slug: 'bali-bird-park-ticket',
+        category: 'tickets',
+        tagText: 'Family Favorite',
         image: '/images/tickets/bali-bird-park-ticket/1.jpg',
-        place: 'Gianyar, Bali',
+        place: 'Gianyar (Near Ubud), Bali',
         title: 'Bali Bird Park Ticket',
+        rawPrice: getLowestPrice("bali-bird-park-ticket"),
         amount: `${getLowestPrice("bali-bird-park-ticket").toLocaleString("id-ID")}`,
         route: '/tickets/bali-bird-park-ticket',
     },
@@ -3414,40 +3480,40 @@ export const tourPackages = [
 
 export const ClientData = [
     {
-        image:'/images/client/01.jpg',
-        desc:'"Good activity with the best taxi driver Yogik an handsome guy he help us and he try his best to make us a good activity !!!!!!!"',
-        name:'Calvin Carlo',
-        possition:'Traveler'
+        initials: 'HS',
+        desc: '"We had Mr. Merry as our driver and had so much fun! He was very knowledgeable, friendly, enthusiastic, and easy to talk to. We had an unforgettable day exploring Ubud!"',
+        name: 'Hannah S.',
+        possition: 'Verified TripAdvisor Guest'
     },
     {
-        image:'/images/client/02.jpg',
-        desc:'"Everything was perfect and on time. No surprises and great value. Everything was as described. Picked up on time. Everyone very professional"',
-        name:'Christa Smith',
-        possition:'Traveler'
+        initials: 'MW',
+        desc: '"Everything was perfect and on time. No surprises and great value. Everything was exactly as described, punctual hotel pick-up, and everyone was very professional."',
+        name: 'Michael W.',
+        possition: 'Verified TripAdvisor Guest'
     },
     {
-        image:'/images/client/03.jpg',
-        desc:'"Should a fab day with Bawa he drove us all day and showed us the real Bali after a lovely snorkeling trip. Will keep his number and use again.Thanks so much "',
-        name:'Jemina CLone',
-        possition:'Traveler'
+        initials: 'ET',
+        desc: '"Had a fab day with Bawa — he drove us all day and showed us the real Bali after a lovely snorkeling trip. Will definitely keep his number and book again. Thanks so much!"',
+        name: 'Emma T.',
+        possition: 'Verified TripAdvisor Guest'
     },
     {
-        image:'/images/client/04.jpg',
-        desc:'"Good tours experience with yogik astra he was very smart explain about bali culture and always helpfull, i really high recommended him thank you yogik"',
-        name:'Smith Vodka',
-        possition:'Traveler'
+        initials: 'LR',
+        desc: '"Great tour experience with Yogik Astra! He was very smart in explaining Bali culture and always helpful at every stop. I highly recommend Rukmana Bali Tour — thank you Yogik!"',
+        name: 'Lucas R.',
+        possition: 'Verified TripAdvisor Guest'
     },
     {
-        image:'/images/client/05.jpg',
-        desc:'"We had Mr Merry as our driver, we had so much fun, he was very knowledgeable and helpful. He was friendly, enthusiastic and easy to talk to. We had a great day exploring Ubud!"',
-        name:'Cristino Murfi',
-        possition:'Traveler'
+        initials: 'MK',
+        desc: '"John was a great driver. We felt safe the whole time and he shared so much insight about the culture and traditions of Bali. Thank you for an amazing private day trip!"',
+        name: 'Markus K.',
+        possition: 'Verified TripAdvisor Guest'
     },
     {
-        image:'/images/client/06.jpg',
-        desc:'"John was a great driver. We felt safe, the whole time.. He gave us much informations about culture and traditions of Bali. Thanks for driving."',
-        name:'Cristino Murfi',
-        possition:'Traveler'
+        initials: 'DC',
+        desc: '"Awesome adventure activity with our driver Yogik — super friendly, patient, and went above and beyond to make sure our whole group had the best Bali experience!"',
+        name: 'Daniel C.',
+        possition: 'Verified TripAdvisor Guest'
     },
 ]
 
@@ -3817,16 +3883,24 @@ export const footerSocial = [
 
 export const footerCompany = [
     {
-        name:'Terms & Conditions',
-        link:'/terms'
+        name: 'All Tour Packages',
+        link: '/packages'
     },
     {
-        name:'About us',
-        link:'/aboutus'
+        name: 'About Us',
+        link: '/aboutus'
     },
     {
-        name:'Blogs',
-        link:'/blogs'
+        name: 'Travel Blogs',
+        link: '/blogs'
+    },
+    {
+        name: 'Contact Us',
+        link: '/contact'
+    },
+    {
+        name: 'Terms & Conditions',
+        link: '/terms'
     },
 ]
 

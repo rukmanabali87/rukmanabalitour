@@ -1,7 +1,7 @@
 {
-  "name": "travosy",
+  "name": "rukmana-bali-tour",
   "version": "1.5.0",
-  "description": "Next Js Tour & Travels Agency Tailwind CSS Template",
+  "description": "Rukmana Bali Tour – Private Bali Tours, Adventure Activities & Tickets",
   "private": true,
   "scripts": {
     "dev": "next dev",

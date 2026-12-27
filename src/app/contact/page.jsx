@@ -1,122 +1,144 @@
 import Link from "next/link";
 import Image from "next/image";
-
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import Switcher from "../components/switcher";
-import MapModalTwo from "../components/map-modal-two";
+import ContactForm from "./ContactForm";
+import { FiPhone, FiMail, FiMapPin } from "react-icons/fi";
+import { HiChevronRight } from "react-icons/hi";
+import {
+    SITE_URL,
+    ADMIN_WHATSAPP,
+    ADMIN_WHATSAPP_DISPLAY,
+    ADMIN_EMAIL,
+    OFFICE_ADDRESS,
+    LEGAL_ENTITY,
+} from "@/lib/config";
 
-import {FiPhone, FiMail,FiMapPin, } from 'react-icons/fi'
+export const metadata = {
+    title: "Contact Us",
+    description:
+        "Get in touch with Rukmana Bali Tour (PT. Rejeki Utama Kencana) via 24/7 WhatsApp, email, or visit our office in Badung, Bali for private tour bookings and custom itineraries.",
+    alternates: {
+        canonical: `${SITE_URL}/contact`,
+    },
+};
 
-export default function Contact(){
-    return(
+export default function Contact() {
+    return (
         <>
-        <Navbar navclass="defaultscroll is-sticky" navlight={false} manuclass="!justify-end"/>
-        <div className="container-fluid relative mt-20">
-            <div className="grid grid-cols-1">
-                <div className="w-full leading-[0] border-0">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d39206.002432144705!2d-95.4973981212445!3d29.709510002925988!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8640c16de81f3ca5%3A0xf43e0b60ae539ac9!2sGerald+D.+Hines+Waterwall+Park!5e0!3m2!1sen!2sin!4v1566305861440!5m2!1sen!2sin" style={{border:'0'}} title="travosy" className="w-full h-[500px]"></iframe>
-                </div>
-            </div>
-        </div>
-        <section className="relative lg:py-24 py-16">
-            <div className="container">
-                <div className="grid md:grid-cols-12 grid-cols-1 items-center gap-6">
-                    <div className="lg:col-span-7 md:col-span-6">
-                        <Image src='/images/travel-train-station.svg' width={0} height={0} sizes="100vw" style={{width:'100%', height:'auto'}}  className="w-full max-w-[500px] mx-auto" alt=""/>
-                    </div>
-
-                    <div className="lg:col-span-5 md:col-span-6">
-                        <div className="lg:ms-5">
-                            <div className="bg-white dark:bg-slate-900 rounded-md shadow dark:shadow-gray-800 p-6">
-                                <h3 className="mb-6 text-2xl leading-normal font-semibold">Get in touch !</h3>
-
-                                <form>
-                                    <div className="grid lg:grid-cols-12 grid-cols-1 gap-3">
-                                        <div className="lg:col-span-6">
-                                            <label htmlFor="name" className="font-semibold">Your Name:</label>
-                                            <input name="name" id="name" type="text" className="mt-2 w-full py-2 px-3 h-10 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded outline-none border border-gray-100 dark:border-gray-800 focus:ring-0" placeholder="Name :" required/>
-                                        </div>
-        
-                                        <div className="lg:col-span-6">
-                                            <label htmlFor="email" className="font-semibold">Your Email:</label>
-                                            <input name="email" id="email" type="email" className="mt-2 w-full py-2 px-3 h-10 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded outline-none border border-gray-100 dark:border-gray-800 focus:ring-0" placeholder="Email :" required/>
-                                        </div>
-
-                                        <div className="lg:col-span-12">
-                                            <label htmlFor="subject" className="font-semibold">Your Question:</label>
-                                            <input name="subject" id="subject" className="mt-2 w-full py-2 px-3 h-10 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded outline-none border border-gray-100 dark:border-gray-800 focus:ring-0" placeholder="Subject :" required/>
-                                        </div>
-    
-                                        <div className="lg:col-span-12">
-                                            <label htmlFor="comments" className="font-semibold">Your Comment:</label>
-                                            <textarea name="comments" id="comments" className="mt-2 w-full py-2 px-3 h-28 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded outline-none border border-gray-100 dark:border-gray-800 focus:ring-0" placeholder="Message :"></textarea>
-                                        </div>
-                                    </div>
-                                    <button type="submit" id="submit" name="send" className="py-2 px-5 inline-block tracking-wide align-middle duration-500 text-base text-center bg-primary text-white rounded-md mt-2">Send Message</button>
-                                </form>
-                            </div>
-                        </div>
+            <Navbar navclass="defaultscroll is-sticky" navlight={true} manuclass="!justify-end nav-light" />
+            <section className="relative w-full py-32 md:py-36 overflow-hidden">
+                <Image
+                    src="/images/bg/9.jpg"
+                    alt="Contact Rukmana Bali Tour"
+                    fill
+                    priority
+                    sizes="100vw"
+                    className="object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-slate-900/55 via-slate-900/75 to-slate-900"></div>
+                <div className="container relative">
+                    <div className="grid grid-cols-1 pb-8 text-center mt-10">
+                        <h1 className="text-3xl md:text-4xl leading-normal tracking-wider font-bold text-white">
+                            Contact Rukmana Bali Tour
+                        </h1>
                     </div>
                 </div>
-            </div>
-            
-            <div className="container lg:mt-24 mt-16">
-                <div className="grid grid-cols-1 lg:grid-cols-3 md:grid-cols-2 gap-6">
-                    <div className="text-center px-6">
-                        <div className="relative text-transparent">
-                            <div className="size-20 bg-primary/5 text-primary rounded-xl text-2xl flex align-middle justify-center items-center mx-auto shadow-sm dark:shadow-gray-800">
-                                <FiPhone></FiPhone>
+
+                <div className="absolute text-center z-10 bottom-5 start-0 end-0 mx-3">
+                    <ul className="tracking-[0.5px] mb-0 inline-block">
+                        <li className="inline-block uppercase text-[13px] font-bold duration-500 ease-in-out text-white/60 hover:text-white">
+                            <Link href="/">Rukmana Bali Tour</Link>
+                        </li>
+                        <li className="inline-block text-base text-white/50 mx-0.5">
+                            <HiChevronRight className="text-xl inline-block align-middle" />
+                        </li>
+                        <li className="inline-block uppercase text-[13px] font-bold text-white" aria-current="page">
+                            Contact Us
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section className="relative lg:py-20 py-14">
+                <div className="container">
+                    <div className="grid md:grid-cols-12 grid-cols-1 items-center gap-8">
+                        <div className="lg:col-span-6 md:col-span-6">
+                            <div className="rounded-xl overflow-hidden shadow border border-slate-100">
+                                <iframe
+                                    src="https://www.google.com/maps?q=Jl.+Mangut+No.19,+Carangsari,+Petang,+Badung,+Bali+80353&output=embed"
+                                    style={{ border: 0 }}
+                                    title="Rukmana Bali Tour Office Location in Badung, Bali"
+                                    loading="lazy"
+                                    referrerPolicy="no-referrer-when-downgrade"
+                                    className="w-full h-[420px]"
+                                ></iframe>
                             </div>
                         </div>
 
-                        <div className="content mt-7">
-                            <h5 className="h5 text-lg font-semibold">Phone</h5>
-                            <p className="text-slate-400 mt-3">The phrasal sequence of the is now so that many campaign and benefit</p>
-                            
-                            <div className="mt-5">
-                                <Link href="tel:+152534-468-854" className="text-primary font-medium">+152 534-468-854</Link>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="text-center px-6">
-                        <div className="relative text-transparent">
-                            <div className="size-20 bg-primary/5 text-primary rounded-xl text-2xl flex align-middle justify-center items-center mx-auto shadow-sm dark:shadow-gray-800">
-                                <FiMail></FiMail>
-                            </div>
-                        </div>
-
-                        <div className="content mt-7">
-                            <h5 className="h5 text-lg font-semibold">Email</h5>
-                            <p className="text-slate-400 mt-3">The phrasal sequence of the is now so that many campaign and benefit</p>
-                            
-                            <div className="mt-5">
-                                <Link href="mailto:contact@example.com" className="text-primary font-medium">contact@example.com</Link>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="text-center px-6">
-                        <div className="relative text-transparent">
-                            <div className="size-20 bg-primary/5 text-primary rounded-xl text-2xl flex align-middle justify-center items-center mx-auto shadow-sm dark:shadow-gray-800">
-                                <FiMapPin></FiMapPin>
-                            </div>
-                        </div>
-
-                        <div className="content mt-7">
-                            <h5 className="h5 text-lg font-semibold">Location</h5>
-                            <p className="text-slate-400 mt-3">C/54 Northwest Freeway, Suite 558, <br/> Houston, USA 485</p>
-                            
-                           <MapModalTwo/>
+                        <div className="lg:col-span-6 md:col-span-6">
+                            <ContactForm />
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
-        <Footer/>
-        <Switcher/>
-        
+
+                <div className="container lg:mt-20 mt-14">
+                    <div className="grid grid-cols-1 lg:grid-cols-3 md:grid-cols-2 gap-6">
+                        <div className="text-center p-6 rounded-xl bg-gray-50 border border-slate-100">
+                            <div className="size-16 bg-[#397A3D]/10 text-[#397A3D] rounded-xl text-2xl flex justify-center items-center mx-auto">
+                                <FiPhone />
+                            </div>
+                            <div className="content mt-5">
+                                <h3 className="text-lg font-semibold">24/7 WhatsApp &amp; Phone</h3>
+                                <p className="text-slate-500 text-sm mt-2">
+                                    Fast response for last-minute bookings, hotel pick-up coordination, and custom Bali tours.
+                                </p>
+                                <div className="mt-4">
+                                    <a
+                                        href={`https://wa.me/${ADMIN_WHATSAPP}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-[#397A3D] font-semibold hover:underline"
+                                    >
+                                        {ADMIN_WHATSAPP_DISPLAY}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="text-center p-6 rounded-xl bg-gray-50 border border-slate-100">
+                            <div className="size-16 bg-[#397A3D]/10 text-[#397A3D] rounded-xl text-2xl flex justify-center items-center mx-auto">
+                                <FiMail />
+                            </div>
+                            <div className="content mt-5">
+                                <h3 className="text-lg font-semibold">Official Email</h3>
+                                <p className="text-slate-500 text-sm mt-2">
+                                    For group inquiries, travel agent partnerships, or detailed custom itineraries.
+                                </p>
+                                <div className="mt-4">
+                                    <a href={`mailto:${ADMIN_EMAIL}`} className="text-[#397A3D] font-semibold hover:underline">
+                                        {ADMIN_EMAIL}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="text-center p-6 rounded-xl bg-gray-50 border border-slate-100">
+                            <div className="size-16 bg-[#397A3D]/10 text-[#397A3D] rounded-xl text-2xl flex justify-center items-center mx-auto">
+                                <FiMapPin />
+                            </div>
+                            <div className="content mt-5">
+                                <h3 className="text-lg font-semibold">Registered Bali Office</h3>
+                                <p className="text-slate-700 font-medium text-sm mt-2">{LEGAL_ENTITY}</p>
+                                <p className="text-slate-500 text-sm mt-1">{OFFICE_ADDRESS}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <Footer />
+            <Switcher />
         </>
-    )
+    );
 }

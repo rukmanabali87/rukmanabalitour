@@ -3,6 +3,13 @@ import Navbar from "../components/navbar";
 import Switcher from "../components/switcher";
 import Footer from "../components/footer";
 import { HiChevronRight } from "react-icons/hi";
+import { SITE_URL } from "@/lib/config";
+
+export const metadata = {
+    title: "Terms & Conditions",
+    description: "Read the general booking terms, cancellation policy, and 100% refund guidelines (>12 hours before departure) for Rukmana Bali Tour.",
+    alternates: { canonical: `${SITE_URL}/terms` },
+};
 
 // Data untuk General Terms & Cancellation Policy
 const termsSections = [

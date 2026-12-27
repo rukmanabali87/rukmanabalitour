@@ -78,7 +78,8 @@ export default function Switcher(){
                     behavior: "smooth",
                 })
             }
-            className="back-to-top fixed text-lg rounded-md z-10 bottom-5 end-5 size-8 text-center bg-[#397A3D]/40 hover:bg-[#397A3D] text-white justify-center items-center"
+            aria-label="Back to top"
+            className="back-to-top fixed text-lg rounded-md z-10 bottom-20 md:bottom-5 end-5 size-9 text-center bg-[#397A3D]/70 hover:bg-[#397A3D] text-white justify-center items-center cursor-pointer"
             style={{ display: visible ? "inline-flex" : "none" }}>
             <FiArrowUp size={18} />
         </button>

@@ -61,10 +61,10 @@ export default function classNavbar({navclass, navlight, manuclass}){
                 {navlight && (
                     <Link className="logo" href="/">
                         <span className="inline-block dark:hidden">
-                            <Image src='/images/logo-rubt-dark.png' width={133} height={28} className="h-7 l-dark" alt=""/>
-                            <Image src='/images/logo-rubt-light.png' width={133} height={28} className="h-7 l-light" alt=""/>
+                            <Image src='/images/logo-rubt-dark.png' width={133} height={28} className="h-7 l-dark" alt="Rukmana Bali Tour"/>
+                            <Image src='/images/logo-rubt-light.png' width={133} height={28} className="h-7 l-light" alt="Rukmana Bali Tour"/>
                         </span>
-                        <Image src='/images/logo-rubt-white.png' width={133} height={28} className="hidden dark:inline-block" alt=""/>
+                        <Image src='/images/logo-rubt-white.png' width={133} height={28} className="hidden dark:inline-block" alt="Rukmana Bali Tour"/>
                     </Link>
                 )}
                 {!navlight && (
@@ -164,8 +164,16 @@ export default function classNavbar({navclass, navlight, manuclass}){
                             </ul>
                         </li>
 
+                        <li className={`parent-menu-item ${manu === '/packages' ? 'active' : ''}`}>
+                            <Link href="/packages" onClick={() => { setManu('/packages'); setSubManu('/packages'); setToggle(false); }} className="sub-menu-item">All Packages</Link>
+                        </li>
+
                         <li className={`parent-menu-item ${manu === '/blogs' || manu.startsWith('/blog-detail') ? 'active' : ''}`}>
                             <Link href="/blogs" onClick={() => { setManu('/blogs'); setSubManu('/blogs'); setToggle(false); }} className="sub-menu-item">Blogs</Link>
+                        </li>
+
+                        <li className={`parent-menu-item ${manu === '/contact' ? 'active' : ''}`}>
+                            <Link href="/contact" onClick={() => { setManu('/contact'); setSubManu('/contact'); setToggle(false); }} className="sub-menu-item">Contact</Link>
                         </li>
                     </ul>
                 </div>

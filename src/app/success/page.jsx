@@ -6,6 +6,7 @@ import { HiChevronRight } from "react-icons/hi";
 import { FiCheckCircle, FiPrinter, FiHome } from 'react-icons/fi';
 import { Berkshire_Swash } from 'next/font/google';
 import Navbar from "@/app/components/navbar";
+import { trackOnlinePurchase } from "@/lib/gtag";
 import Image from 'next/image';
 import Footer from '../components/footer';
 import Switcher from '../components/switcher';
@@ -28,8 +29,16 @@ function SuccessContent() {
     useEffect(() => {
         const savedData = localStorage.getItem('rukmanaPendingOrder');
         if (savedData) {
-            setBookingData(JSON.parse(savedData));
-            localStorage.removeItem('rukmanaPendingOrder'); 
+            const parsed = JSON.parse(savedData);
+            setBookingData(parsed);
+            trackOnlinePurchase({
+                orderId,
+                id: parsed.id,
+                productName: parsed.productName,
+                price: parsed.price,
+                quantity: parsed.quantity,
+            });
+            localStorage.removeItem('rukmanaPendingOrder');
         }
 
         setPrintDate(new Date().toLocaleString('en-US', {

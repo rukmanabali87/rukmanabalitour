@@ -9,6 +9,35 @@ import Footer from "../../components/footer";
 import Switcher from "../../components/switcher";
 
 import { blogData } from "../../data/data";
+import { SITE_URL, COMPANY_NAME } from "@/lib/config";
+
+export function generateStaticParams() {
+    return blogData.map((post) => ({
+        slug: post.slug,
+    }));
+}
+
+export async function generateMetadata({ params }) {
+    const { slug } = await params;
+    const post = blogData.find((item) => item.slug === slug);
+    if (!post) {
+        return { title: "Blog Not Found" };
+    }
+    const url = `${SITE_URL}/blog-detail/${post.slug}`;
+    return {
+        title: post.title,
+        description: post.excerpt,
+        alternates: { canonical: url },
+        openGraph: {
+            title: post.title,
+            description: post.excerpt,
+            url,
+            siteName: COMPANY_NAME,
+            images: [{ url: `${SITE_URL}${post.image}`, width: 1200, height: 630, alt: post.title }],
+            type: "article",
+        },
+    };
+}
 
 export default async function BlogDetail({ params }){
     const { slug } = await params;
@@ -54,7 +83,7 @@ export default async function BlogDetail({ params }){
                     <div className="lg:col-span-8 md:col-span-6">
                         <div className="relative overflow-hidden rounded-md shadow dark:shadow-gray-800">
 
-                            <Image src={data?.image} width={0} height={0} sizes="100vw" style={{width:'100%', height:'auto'}} alt=""/>
+                            <Image src={data?.image} width={0} height={0} sizes="100vw" style={{width:'100%', height:'auto'}} alt={data?.title || "Bali Travel Guide"}/>
 
                             <div className="p-6 space-y-4">
                                 {data.content.map((item, index) => {
