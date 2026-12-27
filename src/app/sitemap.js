@@ -7,6 +7,9 @@ export default function sitemap() {
     const staticPages = [
         { url: SITE_URL, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
         { url: `${SITE_URL}/packages`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+        { url: `${SITE_URL}/tours`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+        { url: `${SITE_URL}/activities`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+        { url: `${SITE_URL}/tickets`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
         { url: `${SITE_URL}/aboutus`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
         { url: `${SITE_URL}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
         { url: `${SITE_URL}/blogs`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },

@@ -140,7 +140,7 @@ export default async function DetailPage({ params }) {
                 "@type": "BreadcrumbList",
                 itemListElement: [
                     { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-                    { "@type": "ListItem", position: 2, name: TYPE_LABEL_MAP[type] || "Packages", item: `${SITE_URL}/packages?category=${type}` },
+                    { "@type": "ListItem", position: 2, name: TYPE_LABEL_MAP[type] || "Packages", item: `${SITE_URL}/${type}` },
                     { "@type": "ListItem", position: 3, name: product.productData.title, item: pageUrl },
                 ],
             },

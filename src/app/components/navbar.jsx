@@ -110,7 +110,7 @@ export default function classNavbar({navclass, navlight, manuclass}){
                             </ul> 
                         </li> */}
 
-                        <li className={`has-submenu parent-menu-item ${toursData.some((tour) => `/tours/${tour.slug}` === manu) ? "active" : "" }`}>
+                        <li className={`has-submenu parent-menu-item ${manu === "/tours" || toursData.some((tour) => `/tours/${tour.slug}` === manu) ? "active" : "" }`}>
                             <Link href="#" onClick={(e) => {e.preventDefault(); setSubManu(subManu === "tours-item" ? "" : "tours-item"); }}>
                                 Tours
                             </Link>
@@ -118,6 +118,11 @@ export default function classNavbar({navclass, navlight, manuclass}){
                             <span className="menu-arrow"></span>
 
                             <ul className={`submenu ${subManu === "tours-item" ? "open" : ""}`}>
+                                <li className={manu === "/tours" ? "active" : ""}>
+                                    <Link href="/tours" onClick={() => setToggle(false)} className="sub-menu-item !font-semibold !text-[#397A3D]">
+                                        All Bali Day Tours →
+                                    </Link>
+                                </li>
                                 {toursData.map((tour) => (
                                     <li key={tour.id} className={ manu === `/tours/${tour.slug}` ? "active" : "" }>
                                         <Link href={`/tours/${tour.slug}`} className="sub-menu-item">
@@ -128,7 +133,7 @@ export default function classNavbar({navclass, navlight, manuclass}){
                             </ul>
                         </li>
 
-                        <li className={`has-submenu parent-menu-item ${activitiesData.some((activity) => `/activities/${activity.slug}` === manu) ? "active" : "" }`}>
+                        <li className={`has-submenu parent-menu-item ${manu === "/activities" || activitiesData.some((activity) => `/activities/${activity.slug}` === manu) ? "active" : "" }`}>
                             <Link href="#" onClick={(e) => {e.preventDefault(); setSubManu(subManu === "activities-item" ? "" : "activities-item"); }}>
                                 Activities
                             </Link>
@@ -136,6 +141,11 @@ export default function classNavbar({navclass, navlight, manuclass}){
                             <span className="menu-arrow"></span>
 
                             <ul className={`submenu ${subManu === "activities-item" ? "open" : ""}`}>
+                                <li className={manu === "/activities" ? "active" : ""}>
+                                    <Link href="/activities" onClick={() => setToggle(false)} className="sub-menu-item !font-semibold !text-[#397A3D]">
+                                        All Adventure Activities →
+                                    </Link>
+                                </li>
                                 {activitiesData.map((activity) => (
                                     <li key={activity.id} className={ manu === `/activities/${activity.slug}` ? "active" : "" }>
                                         <Link href={`/activities/${activity.slug}`} className="sub-menu-item">
@@ -146,7 +156,7 @@ export default function classNavbar({navclass, navlight, manuclass}){
                             </ul>
                         </li>
                 
-                        <li className={`has-submenu parent-menu-item ${ticketsData.some((ticket) => `/tickets/${ticket.slug}` === manu) ? "active" : "" }`}>
+                        <li className={`has-submenu parent-menu-item ${manu === "/tickets" || ticketsData.some((ticket) => `/tickets/${ticket.slug}` === manu) ? "active" : "" }`}>
                             <Link href="#" onClick={(e) => {e.preventDefault(); setSubManu(subManu === "tickets-item" ? "" : "tickets-item"); }}>
                                 Tickets
                             </Link>
@@ -154,6 +164,11 @@ export default function classNavbar({navclass, navlight, manuclass}){
                             <span className="menu-arrow"></span>
 
                             <ul className={`submenu ${subManu === "tickets-item" ? "open" : ""}`}>
+                                <li className={manu === "/tickets" ? "active" : ""}>
+                                    <Link href="/tickets" onClick={() => setToggle(false)} className="sub-menu-item !font-semibold !text-[#397A3D]">
+                                        All Attraction Tickets →
+                                    </Link>
+                                </li>
                                 {ticketsData.map((ticket) => (
                                     <li key={ticket.id} className={ manu === `/tickets/${ticket.slug}` ? "active" : "" }>
                                         <Link href={`/tickets/${ticket.slug}`} className="sub-menu-item">

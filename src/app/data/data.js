@@ -3885,7 +3885,15 @@ export const footerSocial = [
 
 export const footerCompany = [
     {
-        name: 'All Tour Packages',
+        name: 'Private Bali Day Tours',
+        link: '/tours'
+    },
+    {
+        name: 'Bali Adventure Activities',
+        link: '/activities'
+    },
+    {
+        name: 'All Packages & Tickets',
         link: '/packages'
     },
     {

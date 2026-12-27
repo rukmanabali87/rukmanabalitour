@@ -105,7 +105,7 @@ export default function ProductDetailPage({ data, type }) {
                             <HiChevronRight className="text-xl inline-block align-middle" />
                         </li>
                         <li className="inline-block uppercase text-[13px] font-bold text-white/60 hover:text-white">
-                            <Link href={`/packages?category=${type}`}>{type}</Link>
+                            <Link href={`/${type}`}>{type}</Link>
                         </li>
                         <li className="inline-block text-base text-white/50 mx-0.5">
                             <HiChevronRight className="text-xl inline-block align-middle" />
