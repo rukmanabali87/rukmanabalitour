@@ -1,13 +1,14 @@
 'use client'
 import Link from 'next/link';
-import React, { useState, Suspense } from 'react';
+import React, { useState, useRef, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { productPrices } from "@/app/data/price";
 import { allPackages } from "@/app/data/data";
+import { POPULAR_COUNTRIES, ALL_COUNTRIES, findCountryByText, formatInternationalPhone } from "@/app/data/countries";
 import { ADMIN_WHATSAPP, toUsd } from "@/lib/config";
 import { trackPayOnSpotBooking } from "@/lib/gtag";
 import { FaWhatsapp } from "react-icons/fa";
-import { FiCheckCircle, FiAlertCircle, FiLock, FiChevronDown } from "react-icons/fi";
+import { FiCheckCircle, FiAlertCircle, FiLock, FiChevronDown, FiSearch, FiCheck } from "react-icons/fi";
 
 import Navbar from "@/app/components/navbar";
 import Image from 'next/image';
@@ -100,7 +101,11 @@ function CheckoutContent() {
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
-    const [phone, setPhone] = useState("");
+    const [selectedCountry, setSelectedCountry] = useState(POPULAR_COUNTRIES[0]); // Default: Australia (+61)
+    const [hasManualCountryPick, setHasManualCountryPick] = useState(false);
+    const [phoneLocal, setPhoneLocal] = useState("");
+    const [isCountryOpen, setIsCountryOpen] = useState(false);
+    const [countryQuery, setCountryQuery] = useState("");
     const [nationality, setNationality] = useState("");
     const [pickupTime, setPickupTime] = useState(pickupOptions[0] || "08:00 AM – 08:30 AM");
     const [pickupPoint, setPickupPoint] = useState("");
@@ -109,9 +114,65 @@ function CheckoutContent() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [waConfirmed, setWaConfirmed] = useState(false);
 
+    const countryDropdownRef = useRef(null);
+    const countrySearchInputRef = useRef(null);
+
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (countryDropdownRef.current && !countryDropdownRef.current.contains(event.target)) {
+                setIsCountryOpen(false);
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, []);
+
+    useEffect(() => {
+        if (isCountryOpen && countrySearchInputRef.current) {
+            countrySearchInputRef.current.focus();
+        }
+    }, [isCountryOpen]);
+
+    const handleNationalityChange = (val) => {
+        setNationality(val);
+        if (!hasManualCountryPick) {
+            const matched = findCountryByText(val);
+            if (matched) {
+                setSelectedCountry(matched);
+            }
+        }
+    };
+
+    const handleSelectCountry = (country) => {
+        setSelectedCountry(country);
+        setHasManualCountryPick(true);
+        setIsCountryOpen(false);
+        setCountryQuery("");
+        if (!nationality.trim()) {
+            setNationality(country.name);
+        }
+    };
+
+    const fullPhone = formatInternationalPhone(selectedCountry.dial, phoneLocal);
+    const localDigitsCount = phoneLocal.replace(/[^0-9]/g, "").length;
+
+    const trimmedQuery = countryQuery.trim().toLowerCase();
+    const filteredAllCountries = trimmedQuery
+        ? ALL_COUNTRIES.filter(
+              (c) =>
+                  c.name.toLowerCase().includes(trimmedQuery) ||
+                  c.dial.includes(trimmedQuery) ||
+                  c.iso.toLowerCase().includes(trimmedQuery)
+          )
+        : ALL_COUNTRIES;
+
     const validateForm = () => {
-        if (!name.trim() || !email.trim() || !phone.trim() || !nationality.trim()) {
-            setErrorMsg("Please fill in your Full Name, Email Address, WhatsApp Number, and Nationality.");
+        if (!name.trim() || !email.trim() || !phoneLocal.trim() || !nationality.trim()) {
+            setErrorMsg("Please fill in your Full Name, Nationality, WhatsApp Number, and Email Address.");
+            return false;
+        }
+        if (localDigitsCount < 6) {
+            setErrorMsg("Please enter a valid WhatsApp phone number.");
             return false;
         }
         if (!isMeetAtVenue && !pickupPoint.trim()) {
@@ -133,7 +194,7 @@ function CheckoutContent() {
             quantity: pax,
             customerName: name.trim(),
             email: email.trim(),
-            phone: phone.trim(),
+            phone: fullPhone,
             nationality: nationality.trim(),
             date,
             pickupTime,
@@ -186,7 +247,7 @@ function CheckoutContent() {
             `*CUSTOMER DETAILS*\n` +
             `- Name: ${name.trim()}\n` +
             `- Email: ${email.trim()}\n` +
-            `- WhatsApp: ${phone.trim()}\n` +
+            `- WhatsApp: ${fullPhone}\n` +
             `- Nationality: ${nationality.trim()}\n` +
             `- Hotel / Pick-Up Point: ${pickupPoint.trim() || (isMeetAtVenue ? 'Meet at Venue / Harbor' : '-')}\n` +
             `- Special Note: ${note.trim() || '-'}\n\n` +
@@ -230,7 +291,10 @@ function CheckoutContent() {
                     <div className="grid md:grid-cols-12 grid-cols-1 gap-6">
                         <div className="lg:col-span-8 md:col-span-7">
                             <div className="p-6 md:p-8 rounded-xl shadow dark:shadow-gray-700 bg-white dark:bg-slate-900 border-t-4 border-[#397A3D]">
-                                <h2 className="text-2xl leading-normal font-semibold mb-6">Traveler &amp; Pick-Up Details</h2>
+                                <h2 className="text-2xl leading-normal font-semibold mb-2">Traveler &amp; Pick-Up Details</h2>
+                                <p className="text-slate-400 text-sm mb-6">
+                                    We use your WhatsApp &amp; email to confirm your booking and share your Bali driver details.
+                                </p>
 
                                 {errorMsg && (
                                     <div className="mb-5 p-3.5 rounded-md bg-red-50 border border-red-200 text-red-700 text-sm flex items-start gap-2">
@@ -263,6 +327,144 @@ function CheckoutContent() {
                                     </div>
 
                                     <div>
+                                        <label className="font-semibold text-sm">Nationality <span className="text-red-500">*</span></label>
+                                        <input
+                                            type="text"
+                                            className="w-full mt-1.5 py-2 px-3 h-10 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded-md outline-none border border-gray-200 dark:border-gray-700 focus:border-[#397A3D]"
+                                            placeholder="e.g. Australia / UK / USA"
+                                            value={nationality}
+                                            onChange={(e) => handleNationalityChange(e.target.value)}
+                                            required
+                                        />
+                                    </div>
+
+                                    {/* Searchable Country Dial Code Picker + WhatsApp Number */}
+                                    <div className="relative" ref={countryDropdownRef}>
+                                        <label className="font-semibold text-sm">WhatsApp Number <span className="text-red-500">*</span></label>
+                                        <div className="mt-1.5 flex items-stretch h-10 rounded-md border border-gray-200 dark:border-gray-700 focus-within:border-[#397A3D] bg-transparent dark:bg-slate-900">
+                                            <button
+                                                type="button"
+                                                onClick={() => setIsCountryOpen((prev) => !prev)}
+                                                aria-label="Select country dial code"
+                                                aria-expanded={isCountryOpen}
+                                                className="inline-flex items-center gap-1.5 px-2.5 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border-r border-gray-200 dark:border-gray-700 rounded-s-md text-sm font-medium text-slate-800 dark:text-slate-200 shrink-0 cursor-pointer transition"
+                                            >
+                                                <span className="inline-flex items-center justify-center px-1.5 py-0.5 text-[11px] font-bold rounded bg-[#397A3D]/10 text-[#397A3D]">
+                                                    {selectedCountry.iso}
+                                                </span>
+                                                <span>{selectedCountry.dial}</span>
+                                                <FiChevronDown className={`size-3.5 text-slate-400 transition-transform ${isCountryOpen ? "rotate-180" : ""}`} />
+                                            </button>
+
+                                            <input
+                                                type="tel"
+                                                className="w-full py-2 px-3 bg-transparent dark:text-slate-200 rounded-e-md outline-none text-sm"
+                                                placeholder="412 345 678"
+                                                value={phoneLocal}
+                                                onChange={(e) => setPhoneLocal(e.target.value)}
+                                                required
+                                            />
+                                        </div>
+
+                                        {fullPhone && localDigitsCount >= 5 && (
+                                            <p className="text-[11px] text-[#397A3D] mt-1 font-medium">
+                                                WhatsApp: {fullPhone} ({selectedCountry.name})
+                                            </p>
+                                        )}
+
+                                        {isCountryOpen && (
+                                            <div className="absolute start-0 top-[72px] z-50 w-72 sm:w-80 rounded-lg bg-white dark:bg-slate-900 shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+                                                <div className="p-2 border-b border-gray-100 dark:border-gray-800 bg-slate-50 dark:bg-slate-800/60">
+                                                    <div className="relative flex items-center">
+                                                        <FiSearch className="size-3.5 text-slate-400 absolute start-2.5 pointer-events-none" />
+                                                        <input
+                                                            ref={countrySearchInputRef}
+                                                            type="text"
+                                                            value={countryQuery}
+                                                            onChange={(e) => setCountryQuery(e.target.value)}
+                                                            onKeyDown={(e) => {
+                                                                if (e.key === "Escape") setIsCountryOpen(false);
+                                                            }}
+                                                            placeholder="Search country or +code..."
+                                                            className="w-full ps-8 pe-3 py-1.5 text-xs rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:border-[#397A3D]"
+                                                        />
+                                                    </div>
+                                                </div>
+
+                                                <div className="max-h-60 overflow-y-auto divide-y divide-gray-50 dark:divide-gray-800/50 text-sm">
+                                                    {!trimmedQuery && (
+                                                        <div className="py-1">
+                                                            <div className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                                                                Popular Visitor Countries
+                                                            </div>
+                                                            {POPULAR_COUNTRIES.map((c) => {
+                                                                const isSelected = selectedCountry.iso === c.iso;
+                                                                return (
+                                                                    <button
+                                                                        type="button"
+                                                                        key={`pop-${c.iso}`}
+                                                                        onClick={() => handleSelectCountry(c)}
+                                                                        className={`w-full px-3 py-2 flex items-center justify-between text-start hover:bg-[#397A3D]/5 dark:hover:bg-slate-800 cursor-pointer ${
+                                                                            isSelected ? "bg-[#397A3D]/10 font-semibold text-[#397A3D]" : "text-slate-700 dark:text-slate-200"
+                                                                        }`}
+                                                                    >
+                                                                        <span className="flex items-center gap-2 truncate">
+                                                                            <span className="inline-block w-7 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                                                                                {c.iso}
+                                                                            </span>
+                                                                            <span className="truncate">{c.name}</span>
+                                                                        </span>
+                                                                        <span className="flex items-center gap-1.5 text-xs font-medium text-slate-500 shrink-0">
+                                                                            <span>{c.dial}</span>
+                                                                            {isSelected && <FiCheck className="size-3.5 text-[#397A3D]" />}
+                                                                        </span>
+                                                                    </button>
+                                                                );
+                                                            })}
+                                                        </div>
+                                                    )}
+
+                                                    <div className="py-1">
+                                                        <div className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                                                            {trimmedQuery ? "Matching Countries" : "All Countries (A–Z)"}
+                                                        </div>
+                                                        {filteredAllCountries.length === 0 ? (
+                                                            <p className="px-3 py-3 text-xs text-slate-400 text-center">
+                                                                No country found for &ldquo;{countryQuery}&rdquo;
+                                                            </p>
+                                                        ) : (
+                                                            filteredAllCountries.map((c) => {
+                                                                const isSelected = selectedCountry.iso === c.iso;
+                                                                return (
+                                                                    <button
+                                                                        type="button"
+                                                                        key={c.iso}
+                                                                        onClick={() => handleSelectCountry(c)}
+                                                                        className={`w-full px-3 py-2 flex items-center justify-between text-start hover:bg-[#397A3D]/5 dark:hover:bg-slate-800 cursor-pointer ${
+                                                                            isSelected ? "bg-[#397A3D]/10 font-semibold text-[#397A3D]" : "text-slate-700 dark:text-slate-200"
+                                                                        }`}
+                                                                    >
+                                                                        <span className="flex items-center gap-2 truncate">
+                                                                            <span className="inline-block w-7 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                                                                                {c.iso}
+                                                                            </span>
+                                                                            <span className="truncate">{c.name}</span>
+                                                                        </span>
+                                                                        <span className="flex items-center gap-1.5 text-xs font-medium text-slate-500 shrink-0">
+                                                                            <span>{c.dial}</span>
+                                                                            {isSelected && <FiCheck className="size-3.5 text-[#397A3D]" />}
+                                                                        </span>
+                                                                    </button>
+                                                                );
+                                                            })
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    <div>
                                         <label className="font-semibold text-sm">Email Address <span className="text-red-500">*</span></label>
                                         <input
                                             type="email"
@@ -270,30 +472,6 @@ function CheckoutContent() {
                                             placeholder="you@example.com"
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
-                                            required
-                                        />
-                                    </div>
-
-                                    <div>
-                                        <label className="font-semibold text-sm">WhatsApp Number (with Country Code) <span className="text-red-500">*</span></label>
-                                        <input
-                                            type="tel"
-                                            className="w-full mt-1.5 py-2 px-3 h-10 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded-md outline-none border border-gray-200 dark:border-gray-700 focus:border-[#397A3D]"
-                                            placeholder="e.g. +61 412 345 678"
-                                            value={phone}
-                                            onChange={(e) => setPhone(e.target.value)}
-                                            required
-                                        />
-                                    </div>
-
-                                    <div>
-                                        <label className="font-semibold text-sm">Nationality <span className="text-red-500">*</span></label>
-                                        <input
-                                            type="text"
-                                            className="w-full mt-1.5 py-2 px-3 h-10 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded-md outline-none border border-gray-200 dark:border-gray-700 focus:border-[#397A3D]"
-                                            placeholder="e.g. Australia / UK / USA"
-                                            value={nationality}
-                                            onChange={(e) => setNationality(e.target.value)}
                                             required
                                         />
                                     </div>
