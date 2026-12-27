@@ -7,8 +7,8 @@ import { FaWhatsapp } from "react-icons/fa";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { productPrices } from "@/app/data/price";
-import { toUsd, toAud } from "@/lib/config";
-import { trackBeginCheckout } from "@/lib/gtag";
+import { ADMIN_WHATSAPP, toUsd, toAud } from "@/lib/config";
+import { trackBeginCheckout, trackPayOnSpotBooking } from "@/lib/gtag";
 
 export default function DetailSidebar({ price = 0, slug, title = "" }) {
     const [startDate, setStartDate] = useState(new Date());
@@ -61,16 +61,44 @@ export default function DetailSidebar({ price = 0, slug, title = "" }) {
 
     const goToWhatsAppCheckout = () => {
         const finalTraveler = (traveler === '' || traveler < 1) ? 2 : traveler;
-        trackBeginCheckout({
+        const finalTotal = unitPrice * finalTraveler;
+        const finalUsd = toUsd(finalTotal);
+        const displayTitle = title || (slug
+            ? slug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+            : 'Bali Tour Package');
+        const formattedDate = startDate
+            ? startDate.toLocaleDateString('en-US', {
+                  weekday: 'long',
+                  year: 'numeric',
+                  month: 'short',
+                  day: 'numeric',
+              })
+            : '-';
+
+        trackPayOnSpotBooking({
             slug,
-            title,
+            title: displayTitle,
             packageType,
             pax: finalTraveler,
             unitPrice,
-            totalPrice: unitPrice * finalTraveler,
+            totalPrice: finalTotal,
         });
-        const url = `/checkout?slug=${slug}&pax=${finalTraveler}&type=${encodeURIComponent(packageType)}&date=${startDate.toISOString()}&method=whatsapp`;
-        router.push(url);
+
+        const message =
+            `*BOOKING REQUEST (PAY ON THE SPOT)*\n\n` +
+            `*Package:* ${displayTitle}\n` +
+            `*Option:* ${packageType}\n` +
+            `*Trip Date:* ${formattedDate}\n` +
+            `*Travelers:* ${finalTraveler} Person(s)\n` +
+            `*Total Price:* IDR ${finalTotal.toLocaleString('id-ID')}${finalUsd > 0 ? ` (~$${finalUsd} USD)` : ''}\n\n` +
+            `*MY DETAILS (Please fill in):*\n` +
+            `- Name: \n` +
+            `- WhatsApp / Phone Number: \n` +
+            `- Hotel Name & Area in Bali: \n\n` +
+            `Hi Rukmana Bali Tour, I would like to book this package with Pay on the Spot.`;
+
+        const waUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(message)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
     };
 
     return (
@@ -158,21 +186,21 @@ export default function DetailSidebar({ price = 0, slug, title = "" }) {
                     <div className="flex flex-col gap-2.5 mt-5">
                         <button
                             type="button"
-                            onClick={goToWhatsAppCheckout}
+                            onClick={goToCheckout}
                             disabled={traveler === '' || traveler < 1}
-                            className="py-3 px-5 tracking-wide align-middle duration-300 text-sm text-center bg-[#397A3D] hover:bg-[#0B472D] text-white rounded-md w-full disabled:opacity-60 disabled:cursor-not-allowed font-semibold flex items-center justify-center gap-2 shadow cursor-pointer"
+                            className="py-3 px-5 tracking-wide align-middle duration-300 text-sm text-center bg-[#397A3D] hover:bg-[#0B472D] text-white rounded-md w-full disabled:opacity-60 disabled:cursor-not-allowed font-semibold shadow cursor-pointer"
                         >
-                            <FaWhatsapp className="w-5 h-5 shrink-0" />
-                            <span>Book Now • Pay on the Spot</span>
+                            Pay Online Now (Card / QRIS)
                         </button>
 
                         <button
                             type="button"
-                            onClick={goToCheckout}
+                            onClick={goToWhatsAppCheckout}
                             disabled={traveler === '' || traveler < 1}
-                            className="py-2.5 px-5 tracking-wide align-middle duration-300 text-sm text-center bg-white hover:bg-gray-50 text-[#0B472D] border border-[#397A3D] rounded-md w-full disabled:opacity-60 disabled:cursor-not-allowed font-semibold cursor-pointer"
+                            className="py-2.5 px-5 tracking-wide align-middle duration-300 text-sm text-center bg-white hover:bg-[#397A3D]/10 text-[#0B472D] border border-[#397A3D] rounded-md w-full disabled:opacity-60 disabled:cursor-not-allowed font-semibold flex items-center justify-center gap-2 cursor-pointer"
                         >
-                            Pay Online Now (Card / QRIS)
+                            <FaWhatsapp className="w-5 h-5 shrink-0 text-[#397A3D]" />
+                            <span>Book Now • Pay on the Spot</span>
                         </button>
                     </div>
 
