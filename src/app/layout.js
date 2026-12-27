@@ -2,7 +2,7 @@ import { DM_Sans, Dancing_Script } from "next/font/google";
 import Script from "next/script";
 import "./assets/css/tailwind.css";
 import WhatsappButton from "./components/whatsapp-button";
-import { SITE_URL, COMPANY_NAME, GOOGLE_ADS_ID, GOOGLE_TAG_ID } from "@/lib/config";
+import { SITE_URL, COMPANY_NAME, GOOGLE_ADS_ID, GOOGLE_TAG_ID, GOOGLE_SITE_VERIFICATION } from "@/lib/config";
 
 const dm_sans = DM_Sans({
   subsets: ["latin"],
@@ -21,7 +21,7 @@ export const metadata = {
     template: "%s | Rukmana Bali Tour",
   },
   description:
-    "Book private Bali day tours, Nusa Penida island trips, Ubud ATV quad biking, white water rafting, Mount Batur sunrise trekking, and attraction tickets with experienced English-speaking local drivers. Transparent pricing & Pay on the Spot available!",
+    "Book private Bali day tours, Nusa Penida trips, Ubud ATV, rafting & sunrise treks with local English-speaking drivers. Pay Online or Pay on the Spot!",
   keywords: [
     "rukmana bali tour",
     "private bali tour",
@@ -35,10 +35,11 @@ export const metadata = {
   alternates: {
     canonical: SITE_URL,
   },
+  ...(GOOGLE_SITE_VERIFICATION ? { verification: { google: GOOGLE_SITE_VERIFICATION } } : {}),
   openGraph: {
     title: "Rukmana Bali Tour – Private Bali Tours & Adventure Activities",
     description:
-      "Explore Bali stress-free with private English-speaking local drivers, curated day tours, ATV & rafting adventures, and instant online or Pay on the Spot booking.",
+      "Book private Bali day tours, Nusa Penida trips, Ubud ATV & rafting with English-speaking local drivers. Transparent rates & Pay on the Spot!",
     url: SITE_URL,
     siteName: COMPANY_NAME,
     images: [

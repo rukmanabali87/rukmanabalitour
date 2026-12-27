@@ -14,7 +14,7 @@ import { SITE_URL, LEGAL_ENTITY, OFFICE_ADDRESS, ADMIN_WHATSAPP_DISPLAY } from "
 export const metadata = {
     title: "About Us",
     description:
-        "Learn about Rukmana Bali Tour (PT. Rejeki Utama Kencana), a licensed local Bali tour & adventure operator recognized with the TripAdvisor Travelers' Choice Award.",
+        "Rukmana Bali Tour (PT. Rejeki Utama Kencana) is a licensed Bali tour operator & TripAdvisor Travelers' Choice winner for private tours & adventures.",
     alternates: {
         canonical: `${SITE_URL}/aboutus`,
     },

@@ -48,6 +48,7 @@ export const getPriceBoundsFromMap = (productPrices, slug) => {
 // GOOGLE ADS & GOOGLE TAG CONFIGURATION (PT. Rejeki Utama Kencana)
 // Kosongkan string ("") atau ubah lewat .env.local jika ingin mengganti akun.
 // ============================================================================
+export const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "";
 export const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "AW-18453106195";
 export const GOOGLE_TAG_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID ?? "GT-NCNV3WLQ";
 

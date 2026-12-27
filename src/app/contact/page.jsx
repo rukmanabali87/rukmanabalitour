@@ -18,7 +18,7 @@ import {
 export const metadata = {
     title: "Contact Us",
     description:
-        "Get in touch with Rukmana Bali Tour (PT. Rejeki Utama Kencana) via 24/7 WhatsApp, email, or visit our office in Badung, Bali for private tour bookings and custom itineraries.",
+        "Contact Rukmana Bali Tour via 24/7 WhatsApp (+62 878-6220-7901), email, or our Badung office for private Bali tour bookings & custom itineraries.",
     alternates: {
         canonical: `${SITE_URL}/contact`,
     },

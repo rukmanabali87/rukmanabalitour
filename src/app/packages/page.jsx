@@ -14,7 +14,7 @@ import { SITE_URL, COMPANY_NAME, toUsd } from "@/lib/config";
 export const metadata = {
     title: "All Bali Tour Packages, Activities & Tickets",
     description:
-        "Browse all 21 private Bali day tours, Nusa Penida island trips, Ubud ATV & rafting adventures, and attraction tickets by Rukmana Bali Tour. Pay Online or Pay on the Spot!",
+        "Browse all 21 private Bali day tours, Nusa Penida trips, Ubud ATV, rafting & tickets from IDR 109.000 (~$6). Book online or Pay on the Spot!",
     alternates: {
         canonical: `${SITE_URL}/packages`,
     },

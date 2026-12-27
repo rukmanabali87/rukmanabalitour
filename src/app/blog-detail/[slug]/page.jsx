@@ -365,7 +365,7 @@ export default async function BlogDetail({ params }) {
                     </div>
                 </div>
 
-                <Blogs />
+                <Blogs excludeSlug={data.slug} />
             </section>
             <Footer />
             <Switcher />

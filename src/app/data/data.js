@@ -3519,6 +3519,332 @@ export const ClientData = [
 
 export const blogData = [
     {
+        id: 4,
+        title: "Ubud ATV Quad Bike Guide: Single vs Tandem Price, Tracks & What to Expect",
+        slug: "ubud-atv-quad-bike-guide-single-vs-tandem",
+        image: "/images/activities/bali-quad-atv/1.webp",
+        date: "February 10, 2026",
+        author: "Rukmana Bali Tour",
+        relatedSlugs: [
+            "bali-quad-atv",
+            "bali-quad-bike-and-rafting",
+            "ayung-river-rafting",
+        ],
+        excerpt:
+            "Compare Single vs Tandem Ubud ATV Quad Bike prices (from IDR 449.000 / ~$24), jungle tunnel tracks, safety gear, and combo rafting deals in Bali.",
+        content: [
+            {
+                type: "paragraph",
+                text: "Riding an off-road quad bike through Ubud’s lush rainforest valleys, hidden waterfalls, bamboo forests, and carved jungle tunnels is easily one of the top [Bali adventure activities](/activities) for couples, groups, and solo travelers. Before booking your [Bali Quad ATV](/activities/bali-quad-atv) session, here is everything you need to know about choosing Single vs Tandem rides, track difficulty, and what is included."
+            },
+            {
+                type: "heading",
+                text: "Single Ride vs Tandem Ride: Which One Should You Book?"
+            },
+            {
+                type: "paragraph",
+                text: "When checking [Bali Quad ATV](/activities/bali-quad-atv) rates, you will see two main ride options:"
+            },
+            {
+                type: "list",
+                items: [
+                    "Single Ride (1 rider per ATV, from IDR 911.000 / ~$50 USD per person): Best if every person in your group wants full control of their own 250cc automatic quad bike through mud pits and river splashes.",
+                    "Tandem Ride (2 riders sharing 1 ATV, from IDR 449.000 / ~$24 USD per person): Ideal for couples, parents riding with kids, or travelers who prefer sitting on the back to film photos and videos while their partner drives."
+                ]
+            },
+            {
+                type: "tour_cta",
+                slug: "bali-quad-atv",
+                badge: "Top Ubud Adventure",
+                note: "Automatic 250cc quad bikes, jungle tunnel & waterfall tracks, safety boots & helmet, shower facilities, lunch, and private transfer options."
+            },
+            {
+                type: "heading",
+                text: "What Terrain Will You Ride Through in Ubud?"
+            },
+            {
+                type: "paragraph",
+                text: "Unlike flat field tracks, authentic Ubud ATV routes combine 1.5 to 2 hours of varied Balinese countryside: terraced emerald rice paddies, shallow jungle river crossings, splash mud tracks, a natural waterfall wash-down, and iconic hand-carved cave tunnels. No driver’s license or prior ATV experience is required—all bikes are fully automatic, and professional local guides lead a practice warm-up before hitting the trail."
+            },
+            {
+                type: "heading",
+                text: "Save Time & Money with the ATV + Ayung River Rafting Combo"
+            },
+            {
+                type: "paragraph",
+                text: "Want a full-day adrenaline rush in one trip? Because the ATV basecamp and Ayung River valley sit just minutes apart in Ubud, our [Bali Quad Bike and Rafting](/activities/bali-quad-bike-and-rafting) combo lets you conquer Class II–III jungle rapids on [Ayung River Rafting](/activities/ayung-river-rafting) in the morning, enjoy a buffet lunch, and ride the ATV jungle track in the afternoon with a single round-trip hotel transfer."
+            },
+            {
+                type: "heading",
+                text: "What to Wear & Pack for Ubud Quad Biking"
+            },
+            {
+                type: "list",
+                items: [
+                    "Wear lightweight t-shirts and shorts you don’t mind getting muddy (rubber boots and helmets are provided at basecamp)",
+                    "Pack a full change of dry clothes, swimwear, and a small plastic bag for wet clothing",
+                    "Bring sunscreen, sunglasses (doubles as dust protection!), and a waterproof phone pouch",
+                    "Prefer cultural sightseeing after cleaning up? Pair your next Ubud day with our [Ubud Highlights Tour](/tours/ubud-highlights-tour)"
+                ]
+            },
+            {
+                type: "quote",
+                text: "Getting muddy in Ubud’s jungle tunnels and washing off under a hidden Balinese waterfall is the kind of holiday memory you talk about for years."
+            }
+        ]
+    },
+    {
+        id: 5,
+        title: "Mount Batur Sunrise Trekking Guide: Pick-Up Times, Difficulty & Packing List",
+        slug: "mount-batur-sunrise-trekking-guide-bali",
+        image: "/images/activities/mount-batur-sunrise-trekking/1.jpg",
+        date: "February 14, 2026",
+        author: "Rukmana Bali Tour",
+        relatedSlugs: [
+            "mount-batur-sunrise-trekking",
+            "ayung-river-rafting",
+            "gates-of-heaven-tour",
+        ],
+        excerpt:
+            "Planning Mount Batur Sunrise Trekking in Kintamani? Check hotel pick-up times, trail difficulty for beginners, prices from IDR 399.000 (~$22) & gear tips.",
+        content: [
+            {
+                type: "paragraph",
+                text: "Watching golden sunrise light break above the clouds from the volcanic crater rim of Mount Batur (1,717 meters above sea level), with panoramic views of Lake Batur, Mount Abang, and Mount Agung, is a bucket-list highlight in Bali. Here is your complete practical guide before booking [Mount Batur Sunrise Trekking](/activities/mount-batur-sunrise-trekking)."
+            },
+            {
+                type: "heading",
+                text: "How Difficult Is the Mount Batur Hike for Beginners?"
+            },
+            {
+                type: "paragraph",
+                text: "Mount Batur is considered a moderate, beginner-friendly volcano trek. From the Kintamani trailhead (~1,030m), the ascent takes roughly 1.5 to 2 hours at a steady pace with rest breaks led by your licensed local Kintamani mountain guide. Anyone with average fitness and proper sneakers can comfortably reach the sunrise viewpoint."
+            },
+            {
+                type: "tour_cta",
+                slug: "mount-batur-sunrise-trekking",
+                badge: "Bucket-List Sunrise",
+                note: "Includes licensed private trekking guide, headlamps/flashlights, volcanic steam breakfast at the summit, and optional hotel transfers across Bali."
+            },
+            {
+                type: "heading",
+                text: "Early Morning Hotel Pick-Up Times by Bali Area"
+            },
+            {
+                type: "paragraph",
+                text: "To start hiking around 03:45–04:00 AM and arrive at the summit before 05:45 AM sunrise, private air-conditioned pick-up departs early depending on where you stay:"
+            },
+            {
+                type: "list",
+                items: [
+                    "Nusa Dua, Jimbaran & Uluwatu: ~01:30 AM – 01:45 AM",
+                    "Kuta, Seminyak, Legian & Canggu: ~01:45 AM – 02:15 AM",
+                    "Sanur & Denpasar: ~02:00 AM – 02:30 AM",
+                    "Ubud Central & Gianyar: ~02:30 AM – 03:00 AM",
+                    "Already staying in Kintamani? Choose our Meet at Basecamp option from IDR 399.000 (~$22 USD) per person!"
+                ]
+            },
+            {
+                type: "heading",
+                text: "Essential Mount Batur Packing Checklist"
+            },
+            {
+                type: "paragraph",
+                text: "While coastal Bali is humid, temperatures at the 1,717m summit before dawn drop to 14°C–16°C (57°F–61°F) with cool mountain breezes. Dress in layers:"
+            },
+            {
+                type: "list",
+                items: [
+                    "Closed-toe running shoes or hiking sneakers with good grip (volcanic gravel can be slippery on descent)",
+                    "A warm windbreaker, fleece hoodie, or light jacket that you can peel off once the sun rises",
+                    "Comfortable athletic leggings/pants and a breathable t-shirt underneath",
+                    "Camera or smartphone—your guide doubles as a fantastic sunrise photographer!"
+                ]
+            },
+            {
+                type: "paragraph",
+                text: "Because you return to your hotel by mid-morning (~10:30–11:30 AM), you have the rest of your holiday free to relax by the pool or plan an afternoon [Tanah Lot Sunset Tour](/tours/tanah-lot-sunset-tour) or scenic [Gates of Heaven Tour](/tours/gates-of-heaven-tour) later in the week."
+            }
+        ]
+    },
+    {
+        id: 6,
+        title: "Hiring a Private Car & Driver in Bali: Cost, Hours & Custom Itinerary Tips",
+        slug: "bali-private-car-hire-with-driver-cost-guide",
+        image: "/images/tours/bali-private-car-hire/1.jpg",
+        date: "February 18, 2026",
+        author: "Rukmana Bali Tour",
+        relatedSlugs: [
+            "bali-private-car-hire",
+            "ubud-highlights-tour",
+            "gates-of-heaven-tour",
+        ],
+        excerpt:
+            "How much does a private car and driver cost in Bali? Compare 5 to 12-hour charter rates, vehicle sizes, and why private drivers beat ride-hailing apps.",
+        content: [
+            {
+                type: "paragraph",
+                text: "One of the best travel hacks in Bali is realizing just how affordable and convenient it is to book a [Bali Private Car Hire](/tours/bali-private-car-hire) with an English-speaking local driver. Instead of haggling for taxis at every waterfall or worrying about ride-hailing restrictions in rural temple villages, your dedicated driver waits for you at every stop."
+            },
+            {
+                type: "heading",
+                text: "Private Driver vs Ride-Hailing Apps (Grab / Gojek) for Sightseeing"
+            },
+            {
+                type: "paragraph",
+                text: "Ride-hailing apps work fine for short point-to-point restaurant hops in Seminyak or Kuta. However, many scenic regions—including Ubud rice terraces, East Bali temples, Kintamani viewpoints, and Uluwatu cliff beaches—have local transport zones where app pick-ups are restricted or scarce. With a private charter across our [private Bali day tours](/tours), you leave shopping bags or extra clothes safely in your locked AC car and move smoothly from stop to stop."
+            },
+            {
+                type: "tour_cta",
+                slug: "bali-private-car-hire",
+                badge: "Design Your Own Route",
+                note: "Choose 5 to 12-hour private charters—from Standard MPVs (Avanza/Xpander) to Family Minivans and 15-seat Minibuses with fuel & driver included."
+            },
+            {
+                type: "heading",
+                text: "How Much Does a Private Car & Driver Cost in Bali?"
+            },
+            {
+                type: "paragraph",
+                text: "On Rukmana Bali Tour, transparent per-person scaling makes [Bali Private Car Hire](/tours/bali-private-car-hire) remarkably budget-friendly, including private AC vehicle, petrol, and English-speaking driver:"
+            },
+            {
+                type: "list",
+                items: [
+                    "Half-Day Charter (5–6 Hours): Starting around IDR 468.000 total (~$25 USD) for 1–4 guests—ideal for airport-to-hotel sightseeing or a sunset temple run.",
+                    "Full-Day Charter (8–10 Hours): Starting around IDR 533.000 – 661.000 total (~$29–$36 USD) for a Standard MPV, or as low as IDR 109.000–148.000 per person for groups.",
+                    "Large Group Minibuses & Luxury Minivans (10–12 Hours): Spacious Toyota Hiace / Elf minibus and luxury options available for families and groups up to 15 travelers."
+                ]
+            },
+            {
+                type: "heading",
+                text: "3 Smart Sample Routes for a 10-Hour Bali Car Charter"
+            },
+            {
+                type: "list",
+                items: [
+                    "Central Cultural Loop: Tegenungan Waterfall, Celuk Silver Village, Sacred Monkey Forest, Tegalalang Rice Terrace & Coffee Plantation (similar to our curated [Ubud Highlights Tour](/tours/ubud-highlights-tour)).",
+                    "East Bali Royal Water Palaces: Lempuyang Temple Gates of Heaven, Tirta Gangga Water Palace & Virgin Beach (or book our all-in [Gates of Heaven Tour](/tours/gates-of-heaven-tour)).",
+                    "Family Wildlife & Sunset Loop: Morning visit with a [Bali Bird Park Ticket](/tickets/bali-bird-park-ticket), lunch in Ubud, and golden hour at Tanah Lot Temple."
+                ]
+            }
+        ]
+    },
+    {
+        id: 7,
+        title: "West vs East Nusa Penida Day Tour: Which Island Route Should You Book?",
+        slug: "west-vs-east-nusa-penida-day-tour-comparison",
+        image: "/images/tours/east-of-nusa-penida-day-tour/1.jpg",
+        date: "February 22, 2026",
+        author: "Rukmana Bali Tour",
+        relatedSlugs: [
+            "nusa-penida-day-tour",
+            "east-of-nusa-penida-day-tour",
+            "blue-lagoon-snorkeling",
+        ],
+        excerpt:
+            "Torn between West Nusa Penida (Kelingking Beach) and East Nusa Penida (Diamond Beach)? Compare scenery, prices, and travel times to pick your best tour.",
+        content: [
+            {
+                type: "paragraph",
+                text: "Nusa Penida is much larger and hillier than most travelers expect—meaning trying to cram every corner of the island into a single day can feel rushed. Choosing between the famous West Coast route ([Nusa Penida Day Tour](/tours/nusa-penida-day-tour)) and the dramatic East Coast route ([East of Nusa Penida Day Tour](/tours/east-of-nusa-penida-day-tour)) helps you enjoy the island’s best viewpoints at a relaxed pace."
+            },
+            {
+                type: "heading",
+                text: "Option 1: West Nusa Penida Day Tour (Best for First-Timers & Snorkeling)"
+            },
+            {
+                type: "paragraph",
+                text: "If it is your first visit to Nusa Penida and you want to see the iconic dinosaur-shaped T-Rex cliff you’ve seen on postcards, the West route is the #1 bestseller (starting from IDR 754.000 / ~$41 USD per person for larger groups, or ~IDR 1.057.000 / ~$58 USD per person for a private couple). Highlights include:"
+            },
+            {
+                type: "list",
+                items: [
+                    "Kelingking Beach (the world-famous T-Rex limestone headland)",
+                    "Broken Beach (Pasih Uug natural ocean arch) & Angel’s Billabong emerald tide pool",
+                    "Crystal Bay white-sand beach (with an optional 3-spot snorkeling upgrade!)"
+                ]
+            },
+            {
+                type: "heading",
+                text: "Option 2: East of Nusa Penida Day Tour (Best for Dramatic Cliffs & Photography)"
+            },
+            {
+                type: "paragraph",
+                text: "Already seen Kelingking or looking for jaw-dropping white-sand coves framed by towering triangular sea stacks? Our [East of Nusa Penida Day Tour](/tours/east-of-nusa-penida-day-tour) explores the quieter eastern coastline, featuring Diamond Beach’s cliffside staircase, sweeping Atuh Beach, Raja Lima (Thousand Islands Viewpoint), the famous Rumah Pohon Molenteng Tree House, and rolling green Teletubbies Hills."
+            },
+            {
+                type: "tour_cta",
+                slug: "east-of-nusa-penida-day-tour",
+                badge: "Photographer’s Favorite",
+                note: "Includes hotel pick-up, round-trip Sanur fast boat, private island AC car with local driver, lunch, and stops at Diamond Beach, Atuh Beach & Tree House."
+            },
+            {
+                type: "heading",
+                text: "Quick Verdict: How to Decide in 30 Seconds"
+            },
+            {
+                type: "list",
+                items: [
+                    "Choose [West Nusa Penida Day Tour](/tours/nusa-penida-day-tour) if you want shorter island driving distances, Kelingking T-Rex Cliff, and optional snorkeling.",
+                    "Choose [East of Nusa Penida Day Tour](/tours/east-of-nusa-penida-day-tour) if you want Diamond Beach, Thousand Islands Viewpoint, and fewer crowds.",
+                    "Want calm reef snorkeling without crossing to Nusa Penida? Book our half-day [Blue Lagoon Snorkeling](/activities/blue-lagoon-snorkeling) or [Tulamben Diving](/activities/tulamben-diving) on Bali’s east coast!"
+                ]
+            }
+        ]
+    },
+    {
+        id: 8,
+        title: "Uluwatu Kecak vs Tanah Lot Sunset Tour: Best Sunset Temple Trip in Bali",
+        slug: "uluwatu-vs-tanah-lot-sunset-tour-bali",
+        image: "/images/tours/uluwatu-sunset-tour/1.jpg",
+        date: "February 25, 2026",
+        author: "Rukmana Bali Tour",
+        relatedSlugs: [
+            "uluwatu-sunset-tour",
+            "tanah-lot-sunset-tour",
+            "bali-romantic-tour",
+        ],
+        excerpt:
+            "Comparing Uluwatu Sunset & Kecak Fire Dance vs Tanah Lot Sea Temple? See route highlights, prices from IDR 136.000 (~$7) & romantic dinner options.",
+        content: [
+            {
+                type: "paragraph",
+                text: "Bali’s west-facing Indian Ocean coastline delivers some of the most unforgettable temple sunsets in Southeast Asia. Two sacred sea temples top nearly every traveler’s list: clifftop Pura Luhur Uluwatu in the south and wave-surrounded Pura Tanah Lot in Tabanan. Here is how our [Uluwatu Sunset Tour](/tours/uluwatu-sunset-tour) and [Tanah Lot Sunset Tour](/tours/tanah-lot-sunset-tour) compare."
+            },
+            {
+                type: "heading",
+                text: "Uluwatu Sunset Tour: Towering 70m Cliffs, Kecak Fire Dance & Jimbaran Seafood"
+            },
+            {
+                type: "paragraph",
+                text: "Perched high above crashing surf on the Bukit Peninsula, an [Uluwatu Sunset Tour](/tours/uluwatu-sunset-tour) (from IDR 172.000 / ~$9 USD for Regular transport, or All-Inclusive with tickets & dinner) pairs dramatic cliff panoramas with Bali’s iconic open-air Kecak & Fire Dance amphitheater as the sun sinks into the ocean—followed by optional candlelit grilled seafood right on the sand at Jimbaran Bay."
+            },
+            {
+                type: "tour_cta",
+                slug: "uluwatu-sunset-tour",
+                badge: "Sunset + Kecak Show",
+                note: "Flexible Regular or All-Inclusive options with Uluwatu Temple entry, sunset Kecak Fire Dance tickets, Jimbaran seafood dinner, and private hotel transfer."
+            },
+            {
+                type: "heading",
+                text: "Tanah Lot Sunset Tour: Bali’s Iconic Offshore Rock Temple"
+            },
+            {
+                type: "paragraph",
+                text: "Set on a wave-sculpted volcanic rock offshore in Tabanan, our [Tanah Lot Sunset Tour](/tours/tanah-lot-sunset-tour) (starting from IDR 136.000 / ~$7 USD) is effortless to reach from Canggu, Seminyak, or Ubud. At low tide you can walk across to the base of the temple for freshwater blessings, or combine it with Ubud’s Monkey Forest and rice terraces on our full-day [Ubud & Tanah Lot Tour](/tours/ubud-tanah-lot-tour)."
+            },
+            {
+                type: "heading",
+                text: "Celebrating a Honeymoon or Anniversary?"
+            },
+            {
+                type: "paragraph",
+                text: "Couples looking for a curated celebration can upgrade to our [Bali Romantic Tour](/tours/bali-romantic-tour), combining scenic southern beaches, Uluwatu sunset views, and a romantic beachfront seafood dinner in Jimbaran—or start the morning with [Tanjung Benoa Water Sports](/activities/bali-water-sports-package) nearby."
+            }
+        ]
+    },
+    {
         id: 1,
         title: "Nusa Penida Day Tour: Must-Visit Spots and Travel Tips",
         slug: "nusa-penida-day-tour-travel-tips",
