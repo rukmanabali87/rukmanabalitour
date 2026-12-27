@@ -10,17 +10,74 @@ import Blogs from "./components/blogs";
 import Footer from "./components/footer";
 import Switcher from "./components/switcher";
 import WhyChooseUs from "./components/why-choose-us";
+import LazyHeroVideo from "./components/lazy-hero-video";
 import { FiMapPin } from "react-icons/fi";
 import { MdStar, MdArrowForward } from "react-icons/md";
 
 import { allPackages } from "@/app/data/data";
-import { toUsd, TRIPADVISOR_REVIEW_URL } from "@/lib/config";
+import {
+    SITE_URL,
+    COMPANY_NAME,
+    LEGAL_ENTITY,
+    ADMIN_WHATSAPP_DISPLAY,
+    ADMIN_EMAIL,
+    toUsd,
+    TRIPADVISOR_REVIEW_URL,
+} from "@/lib/config";
 
 export const topTourPackages = allPackages.slice(0, 6);
 
 export default function Home() {
+    const homeJsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "TravelAgency",
+                "@id": `${SITE_URL}/#organization`,
+                name: COMPANY_NAME,
+                legalName: LEGAL_ENTITY,
+                url: SITE_URL,
+                logo: `${SITE_URL}/images/logo-rubt-dark.png`,
+                image: `${SITE_URL}/images/bg/10.webp`,
+                telephone: ADMIN_WHATSAPP_DISPLAY,
+                email: ADMIN_EMAIL,
+                priceRange: "$$",
+                address: {
+                    "@type": "PostalAddress",
+                    streetAddress: "Jl. Mangut No.19, Carangsari, Kec. Petang",
+                    addressLocality: "Badung",
+                    addressRegion: "Bali",
+                    postalCode: "80353",
+                    addressCountry: "ID",
+                },
+                sameAs: [
+                    TRIPADVISOR_REVIEW_URL,
+                    "https://www.instagram.com/rukmanabalitour/",
+                    "https://www.facebook.com/rukmanabalitour",
+                    "https://www.tiktok.com/@rukmanabalitour",
+                ],
+            },
+            {
+                "@type": "WebSite",
+                "@id": `${SITE_URL}/#website`,
+                url: SITE_URL,
+                name: COMPANY_NAME,
+                publisher: { "@id": `${SITE_URL}/#organization` },
+                potentialAction: {
+                    "@type": "SearchAction",
+                    target: `${SITE_URL}/packages?q={search_term_string}`,
+                    "query-input": "required name=search_term_string",
+                },
+            },
+        ],
+    };
+
     return (
         <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+            />
             <Tagline />
             <Navbar navclass="defaultscroll is-sticky tagline-height" navlight={true} manuclass="!justify-end nav-light" />
 
@@ -36,17 +93,7 @@ export default function Home() {
                     />
                 </div>
 
-                <video
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="none"
-                    poster="/images/bg/10.webp"
-                    className="absolute inset-0 w-full h-full object-cover"
-                >
-                    <source src="/videos/landing-page-home.mp4" type="video/mp4" />
-                </video>
+                <LazyHeroVideo src="/videos/landing-page-home.mp4" poster="/images/bg/10.webp" />
 
                 <div className="absolute inset-0 bg-slate-900/55 md:bg-slate-900/45"></div>
                 <div className="container relative h-full flex items-start md:items-center pt-28 sm:pt-32 md:pt-0">

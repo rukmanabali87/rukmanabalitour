@@ -1,6 +1,6 @@
 'use client'
 import React, { useState, useEffect, useRef  } from 'react';
-import { toursData, activitiesData, ticketsData } from "@/app/data/data"
+import { navTours as toursData, navActivities as activitiesData, navTickets as ticketsData } from "@/app/data/nav-data"
 
 import Link from 'next/link';
 import Image from 'next/image';
@@ -121,7 +121,7 @@ export default function classNavbar({navclass, navlight, manuclass}){
                                 {toursData.map((tour) => (
                                     <li key={tour.id} className={ manu === `/tours/${tour.slug}` ? "active" : "" }>
                                         <Link href={`/tours/${tour.slug}`} className="sub-menu-item">
-                                            {tour.productData.title}
+                                            {tour.title}
                                         </Link>
                                     </li>
                                 ))}
@@ -139,7 +139,7 @@ export default function classNavbar({navclass, navlight, manuclass}){
                                 {activitiesData.map((activity) => (
                                     <li key={activity.id} className={ manu === `/activities/${activity.slug}` ? "active" : "" }>
                                         <Link href={`/activities/${activity.slug}`} className="sub-menu-item">
-                                            {activity.productData.title}
+                                            {activity.title}
                                         </Link>
                                     </li>
                                 ))}
@@ -157,7 +157,7 @@ export default function classNavbar({navclass, navlight, manuclass}){
                                 {ticketsData.map((ticket) => (
                                     <li key={ticket.id} className={ manu === `/tickets/${ticket.slug}` ? "active" : "" }>
                                         <Link href={`/tickets/${ticket.slug}`} className="sub-menu-item">
-                                            {ticket.productData.title}
+                                            {ticket.title}
                                         </Link>
                                     </li>
                                 ))}

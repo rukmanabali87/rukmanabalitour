@@ -3,7 +3,7 @@ import Link from 'next/link';
 import React, { useState, useRef, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { productPrices } from "@/app/data/price";
-import { allPackages } from "@/app/data/data";
+import { navAllItems as allPackages } from "@/app/data/nav-data";
 import { POPULAR_COUNTRIES, ALL_COUNTRIES, findCountryByText, formatInternationalPhone } from "@/app/data/countries";
 import { ADMIN_WHATSAPP, toUsd } from "@/lib/config";
 import { trackPayOnSpotBooking } from "@/lib/gtag";

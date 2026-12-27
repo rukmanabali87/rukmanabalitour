@@ -3,16 +3,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import Search from "../components/search";
-import Navbar from "../components/navbar";
-import { allPackages } from "../data/data";
-import { toUsd } from "@/lib/config";
 import { useSearchParams, useRouter } from "next/navigation";
-
 import { FiMapPin, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { MdStar, MdArrowForward } from "react-icons/md";
-import { HiChevronRight } from "react-icons/hi";
-import Switcher from "../components/switcher";
-import Footer from "../components/footer";
 
 const CATEGORY_TABS = [
     { label: "All Packages", value: "" },
@@ -21,7 +14,7 @@ const CATEGORY_TABS = [
     { label: "Attraction Tickets", value: "tickets" },
 ];
 
-export default function PackagesClient() {
+export default function PackagesClient({ packages = [] }) {
     const router = useRouter();
     const searchParams = useSearchParams();
 
@@ -30,7 +23,7 @@ export default function PackagesClient() {
     const cityFilter = (searchParams.get("city") || "").toLowerCase();
     const categoryFilter = (searchParams.get("category") || "").toLowerCase();
 
-    const filteredPackages = allPackages.filter((pkg) => {
+    const filteredPackages = packages.filter((pkg) => {
         const matchKeyword =
             keyword === "" ||
             pkg.title?.toLowerCase().includes(keyword.toLowerCase()) ||
@@ -75,41 +68,6 @@ export default function PackagesClient() {
 
     return (
         <>
-            <Navbar navclass="defaultscroll is-sticky" navlight={true} manuclass="!justify-end nav-light" />
-            <section className="relative w-full py-32 md:py-36 overflow-hidden">
-                <Image
-                    src="/images/bg/9.jpg"
-                    alt="Bali Tour Packages & Adventure Activities"
-                    fill
-                    priority
-                    sizes="100vw"
-                    className="object-cover object-center"
-                />
-
-                <div className="absolute inset-0 bg-gradient-to-b from-slate-900/55 via-slate-900/75 to-slate-900"></div>
-                <div className="container relative">
-                    <div className="grid grid-cols-1 pb-8 text-center mt-10">
-                        <h1 className="text-3xl md:text-4xl leading-normal tracking-wider font-bold text-white">
-                            {keyword ? `Search Results for "${keyword}"` : "Bali Tours, Activities & Tickets"}
-                        </h1>
-                    </div>
-                </div>
-
-                <div className="absolute text-center z-10 bottom-5 start-0 end-0 mx-3">
-                    <ul className="tracking-[0.5px] mb-0 inline-block">
-                        <li className="inline-block uppercase text-[13px] font-bold duration-500 ease-in-out text-white/60 hover:text-white">
-                            <Link href="/">Rukmana Bali Tour</Link>
-                        </li>
-                        <li className="inline-block text-base text-white/50 mx-0.5">
-                            <HiChevronRight className="text-xl inline-block align-middle" />
-                        </li>
-                        <li className="inline-block uppercase text-[13px] font-bold text-white" aria-current="page">
-                            Tour Packages
-                        </li>
-                    </ul>
-                </div>
-            </section>
-
             <section className="relative py-6 bg-gray-50 dark:bg-slate-800">
                 <div className="container relative">
                     <Search initialKeyword={keyword} initialCity={cityFilter} initialCategory={categoryFilter} />
@@ -118,6 +76,11 @@ export default function PackagesClient() {
 
             <section className="relative md:py-16 py-12">
                 <div className="container relative">
+                    {keyword && (
+                        <p className="text-lg font-semibold mb-4 text-slate-800">
+                            Search Results for &ldquo;{keyword}&rdquo;
+                        </p>
+                    )}
                     <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
                         <div className="flex flex-wrap gap-2">
                             {CATEGORY_TABS.map((tab) => {
@@ -141,7 +104,7 @@ export default function PackagesClient() {
 
                     {currentPackages.length === 0 ? (
                         <div className="text-center py-12 bg-gray-50 rounded-xl border border-slate-100">
-                            <h4 className="text-2xl font-semibold text-slate-800 mb-2">No matching packages found</h4>
+                            <h2 className="text-2xl font-semibold text-slate-800 mb-2">No matching packages found</h2>
                             <p className="text-slate-500">
                                 We couldn&apos;t find any packages matching your current filter. Try clearing filters to browse all 21 Bali experiences.
                             </p>
@@ -155,81 +118,78 @@ export default function PackagesClient() {
                         </div>
                     ) : (
                         <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-6">
-                            {currentPackages.map((item) => {
-                                const approxUsd = toUsd(item.rawPrice);
-                                return (
-                                    <div className="group rounded-lg shadow dark:shadow-gray-700 bg-white dark:bg-slate-900 flex flex-col justify-between overflow-hidden border border-slate-100 dark:border-gray-800" key={item.id}>
-                                        <div>
-                                            <div className="relative overflow-hidden aspect-[16/10]">
-                                                <Link href={item.route} className="block w-full h-full">
-                                                    <Image
-                                                        src={item.image}
-                                                        fill
-                                                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                                        className="object-cover object-center group-hover:scale-105 duration-500"
-                                                        alt={item.title}
-                                                    />
-                                                </Link>
-                                                <div className="absolute top-3 start-3 flex items-center gap-1.5">
-                                                    <span className="bg-slate-900/75 backdrop-blur-xs text-white text-[11px] uppercase tracking-wider px-2.5 py-1 font-semibold rounded-md">
-                                                        {item.category}
-                                                    </span>
-                                                    {item.tagText && (
-                                                        <span className="bg-[#397A3D] text-white text-[11px] px-2.5 py-1 font-semibold rounded-md shadow">
-                                                            {item.tagText}
-                                                        </span>
-                                                    )}
-                                                </div>
-                                            </div>
-
-                                            <div className="p-5 pb-0">
-                                                <p className="flex items-center text-slate-400 text-sm font-medium mb-2">
-                                                    <FiMapPin className="text-[#397A3D] size-4 me-1.5 shrink-0" />
-                                                    <span>{item.place}</span>
-                                                </p>
-                                                <Link href={item.route} className="text-lg font-semibold hover:text-[#397A3D] duration-300 ease-in-out block">
-                                                    {item.title}
-                                                </Link>
-
-                                                <div className="flex items-center mt-2">
-                                                    <ul className="flex items-center text-amber-400 list-none">
-                                                        {[...Array(5)].map((_, i) => (
-                                                            <li key={i} className="inline-flex items-center">
-                                                                <MdStar className="text-base" />
-                                                            </li>
-                                                        ))}
-                                                        <li className="text-slate-600 dark:text-slate-300 text-xs font-medium ms-1.5">
-                                                            4.9 (Verified)
-                                                        </li>
-                                                    </ul>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div className="p-5 pt-4 mt-4 flex justify-between items-end border-t border-slate-100 dark:border-gray-800">
-                                            <div>
-                                                <span className="block text-xs text-slate-400">From</span>
-                                                <h5 className="text-lg font-bold text-[#397A3D] leading-tight">
-                                                    IDR {item.amount}
-                                                </h5>
-                                                {approxUsd > 0 && (
-                                                    <span className="text-xs text-slate-500 font-medium">
-                                                        ~${approxUsd} USD / pax
+                            {currentPackages.map((item) => (
+                                <div className="group rounded-lg shadow dark:shadow-gray-700 bg-white dark:bg-slate-900 flex flex-col justify-between overflow-hidden border border-slate-100 dark:border-gray-800" key={item.id}>
+                                    <div>
+                                        <div className="relative overflow-hidden aspect-[16/10]">
+                                            <Link href={item.route} className="block w-full h-full">
+                                                <Image
+                                                    src={item.image}
+                                                    fill
+                                                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                                    className="object-cover object-center group-hover:scale-105 duration-500"
+                                                    alt={item.title}
+                                                />
+                                            </Link>
+                                            <div className="absolute top-3 start-3 flex items-center gap-1.5">
+                                                <span className="bg-slate-900/75 backdrop-blur-xs text-white text-[11px] uppercase tracking-wider px-2.5 py-1 font-semibold rounded-md">
+                                                    {item.category}
+                                                </span>
+                                                {item.tagText && (
+                                                    <span className="bg-[#397A3D] text-white text-[11px] px-2.5 py-1 font-semibold rounded-md shadow">
+                                                        {item.tagText}
                                                     </span>
                                                 )}
                                             </div>
+                                        </div>
 
-                                            <Link
-                                                href={item.route}
-                                                className="inline-flex items-center gap-1 text-sm font-semibold text-[#397A3D] hover:text-[#0B472D]"
-                                            >
-                                                <span>View Details</span>
-                                                <MdArrowForward size={17} />
+                                        <div className="p-5 pb-0">
+                                            <p className="flex items-center text-slate-400 text-sm font-medium mb-2">
+                                                <FiMapPin className="text-[#397A3D] size-4 me-1.5 shrink-0" />
+                                                <span>{item.place}</span>
+                                            </p>
+                                            <Link href={item.route} className="text-lg font-semibold hover:text-[#397A3D] duration-300 ease-in-out block">
+                                                {item.title}
                                             </Link>
+
+                                            <div className="flex items-center mt-2">
+                                                <ul className="flex items-center text-amber-400 list-none">
+                                                    {[...Array(5)].map((_, i) => (
+                                                        <li key={i} className="inline-flex items-center">
+                                                            <MdStar className="text-base" />
+                                                        </li>
+                                                    ))}
+                                                    <li className="text-slate-600 dark:text-slate-300 text-xs font-medium ms-1.5">
+                                                        4.9 (Verified)
+                                                    </li>
+                                                </ul>
+                                            </div>
                                         </div>
                                     </div>
-                                );
-                            })}
+
+                                    <div className="p-5 pt-4 mt-4 flex justify-between items-end border-t border-slate-100 dark:border-gray-800">
+                                        <div>
+                                            <span className="block text-xs text-slate-400">From</span>
+                                            <h3 className="text-lg font-bold text-[#397A3D] leading-tight">
+                                                IDR {item.amount}
+                                            </h3>
+                                            {item.approxUsd > 0 && (
+                                                <span className="text-xs text-slate-500 font-medium">
+                                                    ~${item.approxUsd} USD / pax
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        <Link
+                                            href={item.route}
+                                            className="inline-flex items-center gap-1 text-sm font-semibold text-[#397A3D] hover:text-[#0B472D]"
+                                        >
+                                            <span>View Details</span>
+                                            <MdArrowForward size={17} />
+                                        </Link>
+                                    </div>
+                                </div>
+                            ))}
                         </div>
                     )}
 
@@ -281,8 +241,6 @@ export default function PackagesClient() {
                     )}
                 </div>
             </section>
-            <Footer />
-            <Switcher />
         </>
     );
 }

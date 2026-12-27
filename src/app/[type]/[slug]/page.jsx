@@ -17,6 +17,36 @@ const DATA_MAP = {
     tickets: ticketsData,
 };
 
+const TYPE_LABEL_MAP = {
+    tours: "Bali Day Tours",
+    activities: "Bali Adventure Activities",
+    tickets: "Bali Attraction Tickets",
+};
+
+const SEO_TITLE_MAP = {
+    "nusa-penida-day-tour": "Nusa Penida Day Tour from Bali – Private Island Trip",
+    "tanah-lot-sunset-tour": "Tanah Lot Sunset Tour Bali – Private Half-Day Trip",
+    "gates-of-heaven-tour": "Gates of Heaven Lempuyang Tour – Private East Bali Trip",
+    "east-of-nusa-penida-day-tour": "East Nusa Penida Day Tour – Diamond & Atuh Beach Trip",
+    "bali-private-car-hire": "Bali Private Car Hire with English-Speaking Driver",
+    "uluwatu-sunset-tour": "Uluwatu Sunset & Kecak Fire Dance Private Tour",
+    "ubud-tanah-lot-tour": "Ubud & Tanah Lot Full-Day Private Bali Tour",
+    "bali-dolphin-tour": "Lovina Dolphin Sunrise Tour – Private North Bali Trip",
+    "bali-romantic-tour": "Bali Romantic Sunset & Jimbaran Seafood Dinner Tour",
+    "ubud-highlights-tour": "Ubud Highlights Private Day Tour – Monkey Forest & Rice Terrace",
+    "bali-quad-atv": "Bali Quad ATV Ubud – Single & Tandem Off-Road Adventure",
+    "ayung-river-rafting": "Ayung River White Water Rafting Ubud Adventure",
+    "bali-quad-bike-and-rafting": "Ubud ATV Quad Bike & Ayung River Rafting Combo",
+    "tulamben-diving": "Tulamben Scuba Diving Bali – USAT Liberty Shipwreck",
+    "blue-lagoon-snorkeling": "Blue Lagoon & Tanjung Jepun Snorkeling Padang Bai",
+    "bali-paintball": "Bali Paintball Jimbaran – Group Tactical Adventure",
+    "bali-water-sports-package": "Tanjung Benoa Bali Water Sports Package – Nusa Dua",
+    "jumping-sliding-aling-aling-waterfall": "Aling-Aling Waterfall Cliff Jumping & Natural Sliding Tour",
+    "mount-batur-sunrise-trekking": "Mount Batur Sunrise Trekking Kintamani – Guided Hike",
+    "sea-walker-bali": "Sea Walker Bali Tanjung Benoa – Underwater Ocean Walk",
+    "bali-bird-park-ticket": "Bali Bird Park Ticket & Private Hotel Transfer Gianyar"
+};
+
 const validTypes = Object.keys(DATA_MAP);
 
 export function generateStaticParams() {
@@ -32,43 +62,41 @@ export async function generateMetadata({ params }) {
     const { type, slug } = await params;
 
     if (!validTypes.includes(type)) {
-        return {
-            title: "Page Not Found",
-            description: "The requested page does not exist.",
-        };
+        return { title: "Page Not Found" };
     }
 
     const product = DATA_MAP[type].find((item) => item.slug === slug);
-
     if (!product) {
-        return {
-            title: "Page Not Found",
-            description: "The requested page does not exist.",
-        };
+        return { title: "Page Not Found" };
     }
 
     const { low } = getPriceBoundsFromMap(productPrices, product.slug);
     const approxUsd = toUsd(low);
-    const pricePhrase = low > 0
-        ? ` from IDR ${low.toLocaleString("id-ID")}${approxUsd > 0 ? ` (~$${approxUsd} USD)` : ""}`
+    const seoTitle = SEO_TITLE_MAP[product.slug] || product.productData.title;
+
+    const pricePart = low > 0
+        ? ` from IDR ${low.toLocaleString("id-ID")}${approxUsd > 0 ? ` (~$${approxUsd})` : ""}`
         : "";
 
-    const firstParagraph = product.productData.desc?.[0] || "";
-    const baseSummary = firstParagraph.length > 105
-        ? firstParagraph.substring(0, 102).trim() + "..."
-        : firstParagraph;
+    // Keep meta description strictly <= 158 chars so Google never truncates the CTA!
+    let metaDescription = `Book ${product.productData.title}${pricePart} in ${product.productData.place}. Trusted local team, private comfort & Pay on the Spot!`;
+    if (metaDescription.length > 158) {
+        metaDescription = `Book ${product.productData.title}${pricePart}. Trusted local Bali team, transparent rates & Pay on the Spot!`;
+    }
+    if (metaDescription.length > 158) {
+        metaDescription = metaDescription.slice(0, 155).trim() + "...";
+    }
 
-    const metaDescription = `Book ${product.productData.title}${pricePhrase} with Rukmana Bali Tour. ${baseSummary} Pay Online or Pay on the Spot!`;
     const pageUrl = `${SITE_URL}/${type}/${product.slug}`;
 
     return {
-        title: product.productData.title,
+        title: seoTitle,
         description: metaDescription,
         alternates: {
             canonical: pageUrl,
         },
         openGraph: {
-            title: `${product.productData.title} | ${COMPANY_NAME}`,
+            title: `${seoTitle} | ${COMPANY_NAME}`,
             description: metaDescription,
             url: pageUrl,
             siteName: COMPANY_NAME,
@@ -85,7 +113,7 @@ export async function generateMetadata({ params }) {
         },
         twitter: {
             card: "summary_large_image",
-            title: `${product.productData.title} | ${COMPANY_NAME}`,
+            title: `${seoTitle} | ${COMPANY_NAME}`,
             description: metaDescription,
             images: [`${SITE_URL}${product.images?.[0]?.src}`],
         },
@@ -108,6 +136,14 @@ export default async function DetailPage({ params }) {
     const jsonLd = {
         "@context": "https://schema.org",
         "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                    { "@type": "ListItem", position: 2, name: TYPE_LABEL_MAP[type] || "Packages", item: `${SITE_URL}/packages?category=${type}` },
+                    { "@type": "ListItem", position: 3, name: product.productData.title, item: pageUrl },
+                ],
+            },
             {
                 "@type": ["Product", "TouristTrip"],
                 name: product.productData.title,

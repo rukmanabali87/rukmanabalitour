@@ -1,6 +1,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { notFound } from "next/navigation";
+import { HiChevronRight } from "react-icons/hi";
 
 import Navbar from "../../components/navbar";
 import Blogs from '../../components/blogs'
@@ -50,8 +51,37 @@ export default async function BlogDetail({ params }){
         notFound();
     };
 
+    const postUrl = `${SITE_URL}/blog-detail/${data.slug}`;
+    const blogJsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                    { "@type": "ListItem", position: 2, name: "Travel Blogs", item: `${SITE_URL}/blogs` },
+                    { "@type": "ListItem", position: 3, name: data.title, item: postUrl },
+                ],
+            },
+            {
+                "@type": "BlogPosting",
+                headline: data.title,
+                description: data.excerpt,
+                image: `${SITE_URL}${data.image}`,
+                author: { "@type": "Organization", name: data.author || COMPANY_NAME },
+                publisher: {
+                    "@type": "Organization",
+                    name: COMPANY_NAME,
+                    logo: { "@type": "ImageObject", url: `${SITE_URL}/images/logo-rubt-dark.png` },
+                },
+                mainEntityOfPage: postUrl,
+            },
+        ],
+    };
+
     return(
         <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }} />
         <Navbar navclass="defaultscroll is-sticky" navlight={true} manuclass="!justify-end nav-light"/>
         <section className="relative w-full py-36 overflow-hidden">
             <Image
@@ -64,14 +94,14 @@ export default async function BlogDetail({ params }){
             <div className="absolute inset-0 bg-gradient-to-b from-slate-900/60 via-slate-900/80 to-slate-900"></div>
             <div className="container relative">
                 <div className="grid grid-cols-1 pb-8 text-center mt-10">
-                    <h3 className="text-4xl leading-normal tracking-wider font-semibold text-white">{data?.title}</h3>
+                    <h1 className="text-3xl md:text-4xl leading-normal tracking-wider font-bold text-white">{data?.title}</h1>
                 </div>
             </div>
             
             <div className="absolute text-center z-10 bottom-5 start-0 end-0 mx-3">
                 <ul className="tracking-[0.5px] mb-0 inline-block">
                     <li className="inline-block uppercase text-[13px] font-bold duration-500 ease-in-out text-white/50 hover:text-white"><Link href="/">Rukmana Bali Tour</Link></li>
-                    <li className="inline-block text-base text-white/50 mx-0.5 ltr:rotate-0 rtl:rotate-180"><i className="mdi mdi-chevron-right"></i></li>
+                    <li className="inline-block text-base text-white/50 mx-0.5"><HiChevronRight className="text-xl inline-block align-middle" /></li>
                     <li className="inline-block uppercase text-[13px] font-bold duration-500 ease-in-out text-white" aria-current="page">Blog Detail</li>
                 </ul>
             </div>

@@ -2,7 +2,7 @@
 import React from "react";
 import { usePathname } from "next/navigation";
 import { FaWhatsapp } from "react-icons/fa";
-import { allPackages } from "@/app/data/data";
+import { navAllItems as allPackages } from "@/app/data/nav-data";
 import { ADMIN_WHATSAPP } from "@/lib/config";
 import { trackWhatsAppClick } from "@/lib/gtag";
 

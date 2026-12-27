@@ -6,7 +6,7 @@ import "swiper/swiper-bundle.css";
 import { FiCheckCircle, FiExternalLink } from "react-icons/fi";
 import { MdStar } from "react-icons/md";
 
-import { ClientData } from "../data/data";
+import { ClientData } from "../data/reviews-data";
 import { TRIPADVISOR_REVIEW_URL } from "@/lib/config";
 
 export default function Client() {
